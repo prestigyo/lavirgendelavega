@@ -1,0 +1,37 @@
+# _redirects · lavirgendelavega.es (producción)
+# Formato: /origen  /destino  código · gana la primera coincidencia.
+
+# Home (canónica /inicio en Google Sites)
+/inicio                                              /                                       301
+
+# Tiempo y webcams
+/Estacion-meteorologica                              /el-tiempo/                             301
+/Meteo                                               /webcam/                                301
+
+# Pueblo
+/Alcala-de-La-Selva-Pueblo                           /el-pueblo/alcala-de-la-selva/           301
+/como-llegar                                         /el-pueblo/como-llegar/                  301
+
+# Golf
+/el-castillejo-golf                                  /golf/                                   301
+/el-castillejo-golf/torneo-de-golf-pilusion          /golf/torneo-pilusion/                  301
+/el-castillejo-golf/ll-torneo-de-golf-pilusion       /golf/torneo-pilusion/                  301
+/el-castillejo-golf/lli-torneo-de-golf-pilusi%C3%B3n /golf/torneo-pilusion/                  301
+/el-castillejo-golf/lli-torneo-de-golf-pilusión      /golf/torneo-pilusion/                  301
+
+# Inmobiliaria (conserva ruta) + antiguas fichas y consejos → inmobiliaria
+/inmobiliaria                                        /inmobiliaria/                          301
+/inmobiliaria/casa-en-la-vega                        /inmobiliaria/                          301
+/inmobiliaria/casa-en-la-vega-en                     /inmobiliaria/                          301
+/inmobiliaria/casa-en-la-vega-2                      /inmobiliaria/                          301
+/inmobiliaria/si-es-de-playa-no-se-venga-a-la-monta%C3%B1a  /diario/                         301
+/inmobiliaria/si-es-de-playa-no-se-venga-a-la-montaña       /diario/                         301
+/consejos-para-comprar-casa-en-la-virgen-de-la-vega/Comprar-casa-en-la-virgen-de-la-vega  /inmobiliaria/  301
+/consejos-para-comprar-casa-en-la-virgen-de-la-vega/ahorro-de-energia                    /inmobiliaria/  301
+/consejos-para-comprar-casa-en-la-virgen-de-la-vega                                      /inmobiliaria/  301
+
+# Servicios, blog, contacto
+/servicios-de-la-virgen-de-la-vega                   /guia-practica/servicios/                301
+/blog-de-noticias                                    /diario/                                301
+/informaci%C3%B3n-web                                /contacto/                              301
+/información-web                                      /contacto/                              301

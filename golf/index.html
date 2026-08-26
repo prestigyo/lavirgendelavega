@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===================== SEO ===================== -->
+<title>Golf El Castillejo — El campo más alto de España (Teruel)</title>
+<meta name="description" content="El Castillejo, en La Virgen de La Vega (Alcalá de la Selva): campo municipal de 9 hoyos, el de mayor altitud de España. Abierto a no socios todo el año.">
+<link rel="canonical" href="https://www.lavirgendelavega.es/golf/">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Virgen de La Vega">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Golf El Castillejo — El campo más alto de España (Teruel)">
+<meta property="og:description" content="Campo municipal de 9 hoyos en La Virgen de La Vega, el de mayor altitud de España. Abierto a no socios todo el año.">
+<meta property="og:url" content="https://www.lavirgendelavega.es/golf/">
+<meta property="og:image" content="https://www.lavirgendelavega.es/img/golf/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"GolfCourse",
+  "name":"Campo Municipal de Golf El Castillejo",
+  "description":"Campo municipal de 9 hoyos, el de mayor altitud de España, en La Virgen de La Vega (Alcalá de la Selva, Teruel). Abierto a no socios todo el año.",
+  "url":"https://www.lavirgendelavega.es/golf/",
+  "address":{"@type":"PostalAddress","streetAddress":"C/ Virgen de la Vega s/n","addressLocality":"Alcalá de la Selva","addressRegion":"Teruel","postalCode":"44431","addressCountry":"ES"},
+  "geo":{"@type":"GeoCoordinates","latitude":40.32,"longitude":-0.69},
+  "isAccessibleForFree":false,"publicAccess":true,"openingHours":"Mo-Su"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.lavirgendelavega.es/"},
+    {"@type":"ListItem","position":2,"name":"Golf","item":"https://www.lavirgendelavega.es/golf/"}
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#141210;
+  --panel:#1b1815;
+  --gold:#c9a84c;
+  --gold-dim:#9c8340;
+  --cream:#f0e8d4;
+  --cream-dim:#b8ad97;
+  --line:rgba(201,168,76,.22);
+  --maxw:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--cream);
+  font-family:"Jost",system-ui,sans-serif;font-weight:300;font-size:18px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.1;letter-spacing:.2px}
+em{font-style:italic;color:var(--gold)}
+a{color:inherit}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(20,18,16,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-head .container{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:600;color:var(--cream);text-decoration:none;letter-spacing:.4px}
+.brand span{color:var(--gold)}
+.nav{display:flex;gap:22px;list-style:none}
+.nav a{font-size:.82rem;letter-spacing:.06em;text-decoration:none;color:var(--cream-dim);transition:color .2s}
+.nav a:hover,.nav a[aria-current]{color:var(--gold)}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);color:var(--cream);padding:8px 12px;border-radius:2px;font-size:.8rem}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:118px 0 96px;border-bottom:1px solid var(--line)}
+.hero-photo{position:absolute;inset:0;background:var(--bg) center/cover no-repeat;opacity:.5;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,18,16,.92),rgba(20,18,16,.45) 70%)}
+/* Para poner foto de fondo: descomenta y coloca /img/golf/hero.webp
+.hero-photo{background-image:url('/img/golf/hero.webp')} */
+.contours{position:absolute;inset:0;z-index:1;opacity:.5;pointer-events:none}
+.hero .container{position:relative;z-index:2;max-width:820px}
+.hero h1{font-size:clamp(2.9rem,7vw,5.2rem);margin:.18em 0 .1em}
+.hero .lead{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.3rem,2.6vw,1.9rem);color:var(--cream);opacity:.92}
+.altitude{display:inline-flex;align-items:baseline;gap:.5em;margin-bottom:20px;padding:7px 16px;border:1px solid var(--line);border-radius:2px}
+.altitude b{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--gold);font-weight:600}
+.altitude small{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-dim)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-block;text-decoration:none;font-size:.86rem;letter-spacing:.08em;padding:14px 26px;border-radius:2px;transition:all .22s}
+.btn-gold{background:var(--gold);color:#1a160e;font-weight:500}
+.btn-gold:hover{background:var(--cream)}
+.btn-ghost{border:1px solid var(--gold);color:var(--gold)}
+.btn-ghost:hover{background:rgba(201,168,76,.1)}
+
+/* ---------- scorecard strip ---------- */
+.scorecard{border-bottom:1px solid var(--line);background:var(--panel)}
+.scorecard .container{display:flex;flex-wrap:wrap}
+.sc-item{flex:1 1 25%;min-width:150px;padding:26px 10px;text-align:center;border-right:1px solid var(--line)}
+.sc-item:last-child{border-right:none}
+.sc-item b{display:block;font-family:"Cormorant Garamond",serif;font-size:2.1rem;color:var(--gold);font-weight:600;line-height:1}
+.sc-item span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
+
+/* ---------- sections ---------- */
+section.block{padding:82px 0;border-bottom:1px solid var(--line)}
+.block h2{font-size:clamp(1.9rem,4vw,2.9rem);margin:.3em 0 .5em;max-width:16ch}
+.block p{max-width:64ch;margin-bottom:1.1em;color:var(--cream);opacity:.92}
+.block p .muted{color:var(--cream-dim)}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}
+
+/* figures / image slots */
+figure{margin:0;position:relative;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:
+  repeating-linear-gradient(180deg,transparent 0 26px,rgba(201,168,76,.05) 26px 27px),var(--panel);
+  min-height:280px;display:flex;align-items:flex-end}
+figure img{width:100%;height:100%;object-fit:cover;display:block}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;font-size:.74rem;letter-spacing:.04em;
+  color:var(--cream-dim);background:linear-gradient(transparent,rgba(20,18,16,.82))}
+
+/* signature: El Cerro feature */
+.cerro{background:var(--panel)}
+.cerro .container{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
+.cerro .tag{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.cerro h2{margin-top:.2em}
+
+/* closing */
+.closing{padding:78px 0}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.related a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:22px;transition:border-color .2s,background .2s}
+.related a:hover{border-color:var(--gold);background:rgba(201,168,76,.05)}
+.related .k{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--cream)}
+.related .d{font-size:.8rem;color:var(--cream-dim);margin-top:4px}
+
+/* footer */
+.site-foot{background:#100e0c;border-top:1px solid var(--line);padding:52px 0 34px;font-size:.82rem}
+.foot-grid{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none}
+.foot-links a{color:var(--cream-dim);text-decoration:none}
+.foot-links a:hover{color:var(--gold)}
+.foot-legal{margin-top:26px;color:#6f685c;font-size:.72rem}
+
+/* whatsapp float */
+.wa{position:fixed;right:20px;bottom:20px;z-index:30;background:var(--gold);color:#14120e;
+  width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.4);text-decoration:none;font-weight:600;transition:transform .2s}
+.wa:hover{transform:scale(1.07);background:var(--cream)}
+
+@media (max-width:820px){
+  .nav{display:none}
+  .two-col,.cerro .container{grid-template-columns:1fr;gap:30px}
+  .related{grid-template-columns:1fr}
+  .sc-item{flex-basis:50%;border-bottom:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero .container>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero .altitude{animation-delay:.05s}.hero h1{animation-delay:.14s}
+  .hero .lead{animation-delay:.24s}.hero .cta-row{animation-delay:.34s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (max-width:860px){.nav-toggle{display:block}.nav{position:absolute;top:66px;left:0;right:0;background:rgba(18,16,14,.98);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:6px 0;display:none;z-index:25}.site-head.nav-open .nav{display:flex}.nav li{width:100%}.nav a{display:block;padding:14px 28px;font-size:.95rem}}
+.foot-top{display:grid;grid-template-columns:1.1fr 3fr;gap:44px}
+.foot-brand p{margin-top:10px;max-width:34ch;color:var(--cream-dim)}
+.foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.foot-col h4{font-family:"Cormorant Garamond",serif;font-size:1.1rem;color:var(--gold);font-weight:600;margin-bottom:12px}
+.foot-col ul{list-style:none}.foot-col li{margin-bottom:9px}
+.foot-col a{color:var(--cream-dim);text-decoration:none;transition:color .2s}.foot-col a:hover{color:var(--gold)}
+.foot-legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:#6f685c;font-size:.75rem}.foot-legal a{color:inherit}
+@media (max-width:860px){.foot-top{grid-template-columns:1fr;gap:28px}.foot-cols{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.foot-cols{grid-template-columns:1fr}}
+/*footcols*/
+.site-foot{background:#100e0c;border-top:1px solid var(--line);padding:56px 0 32px;font-size:.86rem}
+.foot-top{display:grid;grid-template-columns:1.25fr 2.75fr;gap:44px}
+.foot-brand p{margin:10px 0 14px;max-width:32ch;color:var(--cream-dim)}
+.foot-brand .foot-wa{color:var(--gold);text-decoration:none;font-size:.85rem}
+.foot-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.foot-col h3{font-family:"Cormorant Garamond",serif;font-size:1.08rem;color:var(--cream);font-weight:600;margin-bottom:12px}
+.foot-col ul{list-style:none}
+.foot-col li{margin-bottom:9px}
+.foot-col a{color:var(--cream-dim);text-decoration:none;transition:color .2s}
+.foot-col a:hover{color:var(--gold)}
+.foot-legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:#6f685c;font-size:.76rem}
+.foot-legal a{color:inherit}
+@media (max-width:760px){.foot-top{grid-template-columns:1fr;gap:30px}.foot-nav{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-head">
+  <div class="container">
+    <a class="brand" href="/">La Virgen de <span>La Vega</span></a><button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button><nav aria-label="Principal"><ul class="nav"><li><a href="/">Inicio</a></li><li><a href="/el-pueblo/alcala-de-la-selva/">El pueblo</a></li><li><a href="/el-tiempo/">El tiempo</a></li><li><a href="/webcam/">Webcams</a></li><li><a href="/golf/" aria-current="page">Golf</a></li><li><a href="/guia-practica/servicios/">Guía práctica</a></li></ul></nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-photo" aria-hidden="true" style="background-image:url('/img/golf/hero.webp');opacity:.62"></div>
+  <svg class="contours" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#c9a84c" stroke-width="1">
+      <path d="M-50,470 C200,430 380,500 620,450 C840,405 1000,470 1260,430" opacity=".5"/>
+      <path d="M-50,420 C210,375 400,445 640,395 C860,350 1010,420 1260,378" opacity=".42"/>
+      <path d="M-50,368 C220,322 410,392 650,340 C880,296 1020,366 1260,322" opacity=".34"/>
+      <path d="M-50,314 C230,270 420,338 660,286 C900,242 1030,312 1260,268" opacity=".26"/>
+      <path d="M-50,258 C240,216 430,282 670,232 C915,190 1040,258 1260,214" opacity=".2"/>
+      <path d="M-50,200 C250,162 440,224 680,178 C930,138 1050,202 1260,160" opacity=".14"/>
+    </g>
+  </svg>
+  <div class="container">
+    <span class="altitude"><b>1.400&nbsp;m</b> <small>El más alto de España</small></span>
+    <p class="eyebrow">Campo Municipal de Golf · Teruel</p>
+    <h1>Campo de Golf <em>El Castillejo</em></h1>
+    <p class="lead">Nueve hoyos entre pinos y bancales, en el campo de golf de mayor altitud de España.</p>
+    <div class="cta-row">
+      <a class="btn btn-ghost" href="#como-llegar">Cómo llegar</a>
+      <a class="btn btn-gold" href="https://wa.me/34607818890" data-ev="whatsapp_click" data-ev-ctx="golf" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCORECARD ===================== -->
+<div class="scorecard">
+  <div class="container">
+    <div class="sc-item"><b>9</b><span>Hoyos · Par 33</span></div>
+    <div class="sc-item"><b>1.400 m</b><span>De altitud</span></div>
+    <div class="sc-item"><b>2003</b><span>Año de apertura</span></div>
+    <div class="sc-item"><b>20 ha</b><span>En un valle</span></div>
+  </div>
+</div>
+
+<!-- ===================== INTRO / EL CAMPO ===================== -->
+<section class="block" id="el-campo">
+  <div class="container two-col">
+    <div>
+      <p class="eyebrow">El campo</p>
+      <h2>Un recorrido que se adapta al terreno</h2>
+      <p>A 1.400 metros, entre los pinos y los bancales de la Sierra de Gúdar, El Castillejo es el <em>campo de golf de mayor altitud de España</em> y el único de la provincia de Teruel. Nueve hoyos rústicos y selectivos, de propiedad municipal, en un valle a menos de un kilómetro de La Virgen de La Vega.</p>
+      <p>Par 33, abierto en 2003 sobre veinte hectáreas en las que no se movió la disposición natural de prados y arboledas. <span class="muted">Sin búnkeres y sin más agua que el lago entre el 8 y el 9, es un campo donde no darás dos golpes iguales: tiros ciegos, y colocar la bola en calle es la única forma de firmar una buena vuelta. Los hoyos 1, 2 y 8 marcan la diferencia.</span></p>
+    </div>
+    <figure>
+      <!-- Coloca aquí la mejor panorámica del campo -->
+      <img src="/img/golf/green-del-campo-de-golf-el-castillejo-con-el-val.webp" alt="Green del campo de golf El Castillejo con el valle de la Sierra de Gúdar al fondo" loading="lazy">
+      <figcaption>El Castillejo, en un valle de la Sierra de Gúdar</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== EL CERRO (signature) ===================== -->
+<section class="block cerro" id="hoyo-8">
+  <div class="container">
+    <figure>
+      <!-- Foto del hoyo 8 / El Cerro -->
+      <img src="/img/golf/el-lago-del-campo-el-castillejo-entre-los-hoyos.webp" alt="El lago del campo El Castillejo, entre los hoyos 8 y 9, con la montaña al fondo" loading="lazy">
+      <figcaption>El lago, entre los hoyos 8 y 9</figcaption>
+    </figure>
+    <div>
+      <span class="tag">La firma del campo</span>
+      <h2>El hoyo 8, <em>«El Cerro»</em></h2>
+      <p>Un par 3 corto con el green en alto, sobre un roquedo. Corto en la tarjeta, largo en la memoria: la postal del campo y su hoyo más fotografiado.</p>
+      <p class="muted">Para quien busca juego largo, el recorrido guarda pares 3 exigentes y un par 5 con salida ciega. Vistas de la sierra desde cualquier punto.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== EL RECORRIDO (plano) ===================== -->
+<section class="block" id="recorrido">
+  <div class="container">
+    <p class="eyebrow">El recorrido</p>
+    <h2>Nueve hoyos, hoyo a hoyo</h2>
+    <p>Un trazado que sube y baja con el valle, con el lago en juego entre el 8 y el 9. El hoyo 8, «El Cerro», corona el recorrido con su green en alto sobre la roca.</p>
+    <figure style="background:#f0e8d4;min-height:auto;align-items:center;justify-content:center;padding:14px">
+      <img src="/img/golf/plano-de-los-nueve-hoyos-del-campo-de-golf-el-ca.webp" alt="Plano de los nueve hoyos del campo de golf El Castillejo, Alcalá de la Selva" loading="lazy" style="object-fit:contain">
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== CÓMO JUGAR ===================== -->
+<section class="block" id="como-jugar">
+  <div class="container">
+    <p class="eyebrow">Cómo jugar</p>
+    <h2>Abierto a no socios, todo el año</h2>
+    <p>No hace falta ser socio para jugar en El Castillejo. El campo abre durante todo el año, y alojándote o comiendo en los hoteles de la zona consigues descuento en el green fee.</p>
+    <p class="muted">Consulta green fee y horarios antes de tu visita. <!-- [VERIFICAR green fee, horarios y teléfono] --></p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="https://wa.me/34607818890" data-ev="whatsapp_click" data-ev-ctx="golf" rel="noopener">Consultar disponibilidad</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CÓMO LLEGAR ===================== -->
+<section class="block" id="como-llegar">
+  <div class="container two-col">
+    <div>
+      <p class="eyebrow">Cómo llegar</p>
+      <h2>A pie de la Sierra de Gúdar</h2>
+      <p>Por la A-23 (Autovía Mudéjar): salida de Albentosa si vienes desde Valencia, salida de Puebla de Valverde si vienes desde Teruel. A dos minutos de la pista de esquí de Valdelinares y a hora y cuarto del aeropuerto de Valencia.</p>
+      <p><a class="btn btn-ghost" href="/el-pueblo/como-llegar/">Cómo llegar a La Virgen de La Vega</a></p>
+    </div>
+    <div>
+      <p class="muted">Campo Municipal de Golf El Castillejo<br>C/ Virgen de la Vega s/n<br>44431 Alcalá de la Selva (Teruel)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TORNEO PILUSIÓN ===================== -->
+<section class="block" id="torneo">
+  <div class="container">
+    <p class="eyebrow">Cada año</p>
+    <h2>El Torneo <em>Pilusión</em></h2>
+    <p>El campo acoge cada año el Torneo de Golf Pilusión, de carácter solidario, ya consolidado en el calendario del pueblo.</p>
+    <p><a href="/golf/torneo-pilusion/">Todas las ediciones del Torneo Pilusión →</a></p>
+  </div>
+</section>
+
+<!-- ===================== CLOSING ===================== -->
+<section class="closing">
+  <div class="container">
+    <p class="eyebrow">También te interesa</p>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">La montaña, todo el año</h2>
+    <div class="related">
+      <a href="/nieve/"><div class="k">Esquí en Valdelinares</div><div class="d">A dos minutos del campo</div></a>
+      <a href="/el-tiempo/"><div class="k">El tiempo hoy</div><div class="d">Estación y webcams en directo</div></a>
+      <a href="/inmobiliaria/"><div class="k">Vivir aquí</div><div class="d">Casas a cuatro minutos del golf</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-foot"><div class="container">
+<div class="foot-top">
+<div class="foot-brand"><a class="brand" href="/">La Virgen de <span>La Vega</span></a><p>Guía del pueblo, en Alcalá de la Selva · Sierra de Gúdar, Teruel.</p><a class="foot-wa" href="https://wa.me/34607818890" data-ev="whatsapp_click" data-ev-ctx="footer" rel="noopener">WhatsApp · 607 818 890</a></div>
+<nav class="foot-nav" aria-label="Mapa del sitio">
+<div class="foot-col"><h3>El pueblo</h3><ul><li><a href="/el-pueblo/alcala-de-la-selva/">Alcalá de la Selva</a></li><li><a href="/el-pueblo/santuario-virgen-de-la-vega/">Santuario de La Virgen de La Vega</a></li><li><a href="/el-pueblo/como-llegar/">Cómo llegar</a></li></ul></div>
+<div class="foot-col"><h3>En directo</h3><ul><li><a href="/el-tiempo/">El tiempo hoy</a></li><li><a href="/webcam/">Webcams en directo</a></li></ul></div>
+<div class="foot-col"><h3>Qué hacer</h3><ul><li><a href="/golf/">Golf El Castillejo</a></li><li><a href="/golf/torneo-pilusion/">Torneo Pilusión</a></li></ul></div>
+<div class="foot-col"><h3>Práctico</h3><ul><li><a href="/guia-practica/servicios/">Guía de servicios</a></li><li><a href="/inmobiliaria/">Inmobiliaria</a></li><li><a href="/diario/">Diario</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
+</nav></div>
+<p class="foot-legal">© La Virgen de La Vega · lavirgendelavega.es · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a> · <a href="/cookies/">Cookies</a></p>
+</div></footer>
+
+<a class="wa" href="https://wa.me/34607818890" data-ev="whatsapp_click" data-ev-ctx="golf" rel="noopener" aria-label="Escríbenos por WhatsApp">WA</a>
+
+<!-- Analítica agnóstica (Plausible / GA4) -->
+<script>
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-ev]");if(!el)return;
+  var name=el.dataset.ev,ctx=el.dataset.evCtx||location.pathname;
+  if(window.plausible)window.plausible(name,{props:{ctx:ctx}});
+  if(window.gtag)window.gtag("event",name,{ctx:ctx});
+});
+</script>
+<script>(function(){var t=document.querySelector(".nav-toggle");if(t)t.addEventListener("click",function(){var h=document.querySelector(".site-head");var o=h.classList.toggle("nav-open");t.setAttribute("aria-expanded",o?"true":"false");});})();</script></body>
+</html>
