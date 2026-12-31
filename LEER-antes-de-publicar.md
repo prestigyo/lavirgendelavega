@@ -19,14 +19,18 @@ golf/index.html
 golf/torneo-pilusion/index.html
 inmobiliaria/index.html
 guia-practica/servicios/index.html
-diario/index.html
+diario/index.html                              → más 7 entradas en subcarpetas
+golf/torneo-pilusion/{i,ii,iii,iv}-torneo-…/   → crónica y fotos de cada edición
+inmobiliaria/casa-en-la-vega/ y …-en/          → ficha en español y en inglés
+inmobiliaria/si-es-de-playa/                   → calculadora
+el-tiempo/comparador/                          → temperatura frente a la costa
 contacto/index.html
 aviso-legal/index.html · privacidad/index.html · cookies/index.html
 404.html
 img/…            imágenes optimizadas (WebP)
 _redirects       301 de todas las URLs antiguas (preserva el histórico SEO)
 robots.txt       permite rastreo + apunta al sitemap
-sitemap.xml      las 15 URLs del sitio
+sitemap.xml      las URLs del sitio
 ```
 
 ## Cómo publicar (Cloudflare Pages + dominio en IONOS)
@@ -54,9 +58,11 @@ Busca `COMPLETAR` / los corchetes `[ ]` y rellena:
 - **Páginas legales** (`aviso-legal`, `privacidad`, `cookies`): datos del
   titular — `[TITULAR]`, `[NIF]`, `[DOMICILIO]`, `[EMAIL]`. Conviene que las
   revise un profesional. Son obligatorias por ley.
-- **Contacto**: confirma el email (`hola@lavirgendelavega.es` es un ejemplo).
-- **Guía de servicios**: nombre del supermercado, la panadería y el cajero.
-- **Golf**: green fee y horarios (el teléfono ya está: 606 281 867).
+- **Contacto**: el email es `info@lavirgendelavega.es`, el de la web anterior.
+- **Guía de servicios**: nombre del supermercado y de la panadería, y ubicación del cajero.
+- **Esquí en Valdelinares**: varias páginas dicen "a dos minutos"; la web anterior dice 16. A dos minutos está la pista artificial.
+- **Enlaces sin página**: `/nieve/` y `/naturaleza/`.
+- **Golf**: green fee y horarios.
 
 Nada de esto rompe el sitio si se publica, pero conviene cerrarlo pronto.
 
