@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparador de temperatura · La Virgen de La Vega y la costa</title>
+<meta name="description" content="Compara en directo la temperatura de La Virgen de La Vega con la de la costa levantina, con la previsión de la semana.">
+<link rel="canonical" href="https://www.lavirgendelavega.es/el-tiempo/comparador/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0F0E0C;
+    --bg2: #1a1916;
+    --bg3: #242220;
+    --gold: #C9A84C;
+    --gold-dim: rgba(201,168,76,0.15);
+    --gold-border: rgba(201,168,76,0.3);
+    --cream: #F5EFE0;
+    --cream-dim: rgba(245,239,224,0.55);
+    --cream-muted: rgba(245,239,224,0.35);
+    --red-hot: #E05A2B;
+    --red-dim: rgba(224,90,43,0.12);
+    --teal-cool: #4CA8A0;
+    --teal-dim: rgba(76,168,160,0.12);
+    --border: rgba(245,239,224,0.08);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Jost', system-ui, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    padding: 2rem 1rem 3rem;
+  }
+
+  .widget-root {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .header-eyebrow {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .header-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .header-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .header-sub {
+    font-size: 13px;
+    color: var(--cream-muted);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── CITY SELECTOR ── */
+  .city-selector {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .city-btn {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    padding: 7px 16px;
+    border-radius: 100px;
+    border: 0.5px solid var(--border);
+    background: transparent;
+    color: var(--cream-muted);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .city-btn:hover { border-color: var(--gold-border); color: var(--cream-dim); }
+  .city-btn.active {
+    background: var(--gold-dim);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ── MAIN COMPARATOR ── */
+  .comparator {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    min-height: 220px;
+  }
+
+  .temp-panel {
+    padding: 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: background 0.4s ease;
+  }
+  .temp-panel.hot { background: linear-gradient(160deg, rgba(224,90,43,0.08) 0%, transparent 60%); }
+  .temp-panel.cool { background: linear-gradient(200deg, rgba(76,168,160,0.1) 0%, transparent 60%); }
+
+  .panel-city-name {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cream-muted);
+    margin-bottom: 0.25rem;
+  }
+  .panel-location {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+  .panel-temp-big {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    transition: color 0.4s ease;
+  }
+  .hot .panel-temp-big { color: var(--red-hot); }
+  .cool .panel-temp-big { color: var(--teal-cool); }
+
+  .panel-feels {
+    font-size: 12px;
+    color: var(--cream-muted);
+    margin-top: 0.4rem;
+    font-weight: 300;
+  }
+  .panel-meta {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .panel-meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--cream-muted);
+    font-weight: 300;
+  }
+  .panel-meta-val { color: var(--cream-dim); font-weight: 400; }
+
+  .panel-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+  }
+  .tag-hot { background: rgba(224,90,43,0.15); color: #E07A5A; border: 0.5px solid rgba(224,90,43,0.25); }
+  .tag-cool { background: rgba(76,168,160,0.15); color: #7AC5BF; border: 0.5px solid rgba(76,168,160,0.25); }
+
+  /* ── DELTA CENTRAL ── */
+  .delta-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    border-left: 0.5px solid var(--border);
+    border-right: 0.5px solid var(--border);
+    min-width: 90px;
+    background: var(--bg3);
+    gap: 0.5rem;
+  }
+  .delta-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream-muted);
+    text-align: center;
+    line-height: 1.4;
+  }
+  .delta-value {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--gold);
+    transition: all 0.4s ease;
+  }
+  .delta-unit { font-size: 1.2rem; font-weight: 400; }
+  .delta-arrow {
+    font-size: 20px;
+    color: var(--gold);
+    opacity: 0.7;
+    animation: pulse-arrow 2s ease-in-out infinite;
+  }
+  @keyframes pulse-arrow {
+    0%, 100% { opacity: 0.5; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-3px); }
+  }
+
+  /* ── STATUS BAR ── */
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0.6rem 1rem;
+    font-size: 11px;
+    color: var(--cream-muted);
+    font-weight: 300;
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── ARGUMENTO EDITORIAL ── */
+  .argument-block {
+    background: var(--bg2);
+    border: 0.5px solid var(--gold-border);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .argument-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+  .argument-quote {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+    padding-left: 1rem;
+  }
+  .argument-data {
+    font-size: 12px;
+    color: var(--cream-muted);
+    font-weight: 300;
+    padding-left: 1rem;
+    line-height: 1.6;
+  }
+  .argument-data strong { color: var(--gold); font-weight: 500; }
+
+  /* ── NUEVO BLOQUE: CTA INMOBILIARIA ── */
+  .cta-inmobiliaria {
+    background: linear-gradient(135deg, rgba(201,168,76,0.12) 0%, rgba(26,25,22,1) 100%);
+    border: 1px solid var(--gold-border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .cta-content {
+    flex: 1;
+  }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+  }
+  .cta-text {
+    font-size: 13px;
+    color: var(--cream-dim);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: var(--bg);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 100px;
+    white-space: nowrap;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .cta-button:hover {
+    background: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(201,168,76,0.2);
+  }
+
+  /* ── HISTÓRICO SEMANAL ── */
+  .weekly-section {
+    margin-bottom: 1.5rem;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cream-muted);
+    margin-bottom: 1rem;
+    padding-left: 0.25rem;
+  }
+  .weekly-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .day-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.6rem 0.4rem;
+    text-align: center;
+    transition: border-color 0.2s ease;
+  }
+  .day-card:hover { border-color: var(--gold-border); }
+  .day-name {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream-muted);
+    margin-bottom: 6px;
+  }
+  .day-max { font-size: 14px; font-weight: 400; color: #E07A5A; font-family: var(--font-display); }
+  .day-min { font-size: 12px; font-weight: 300; color: var(--teal-cool); font-family: var(--font-display); }
+  .day-sep { color: var(--border); font-size: 10px; }
+
+  .day-card.today { border-color: var(--gold-border); background: var(--gold-dim); }
+  .day-card.today .day-name { color: var(--gold); }
+
+  /* ── CONTEXTO HISTÓRICO ── */
+  .historical-section {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .historical-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .historical-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .hist-col-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream-muted);
+    margin-bottom: 0.6rem;
+  }
+  .hist-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 12px;
+    font-weight: 300;
+  }
+  .hist-row:last-child { border-bottom: none; }
+  .hist-month { color: var(--cream-dim); }
+  .hist-max { color: #E07A5A; font-family: var(--font-display); font-size: 13px; }
+  .hist-min { color: var(--teal-cool); font-family: var(--font-display); font-size: 13px; }
+
+  /* ── PUENTE AL MAPA NACIONAL ── */
+  .bridge-section {
+    background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, rgba(76,168,160,0.03) 100%);
+    border: 0.5px solid var(--gold-border);
+    border-radius: 12px;
+    padding: 1.75rem 1.75rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .bridge-eyebrow {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    opacity: 0.85;
+  }
+  .bridge-text {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2.2vw, 1.15rem);
+    font-weight: 400;
+    color: var(--cream-dim);
+    line-height: 1.55;
+    max-width: 560px;
+    margin: 0 auto 1.25rem;
+  }
+  .bridge-text em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .bridge-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    padding: 10px 22px;
+    border: 0.5px solid var(--gold);
+    border-radius: 100px;
+    transition: all 0.25s ease;
+    background: transparent;
+  }
+  .bridge-link:hover {
+    background: var(--gold-dim);
+    transform: translateY(-1px);
+  }
+  .bridge-link-arrow {
+    font-size: 16px;
+    transition: transform 0.25s ease;
+  }
+  .bridge-link:hover .bridge-link-arrow {
+    transform: translateX(3px);
+  }
+
+  /* ── LOADING / ERROR ── */
+  .loading-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    gap: 10px;
+    color: var(--cream-muted);
+    font-size: 13px;
+    font-weight: 300;
+  }
+  .spinner {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── FOOTER ── */
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--cream-muted);
+    font-weight: 300;
+    line-height: 1.7;
+    padding-top: 0.5rem;
+    opacity: 0.6;
+  }
+  .footer-note a { color: var(--gold); text-decoration: none; opacity: 0.8; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 560px) {
+    .comparator { grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
+    .delta-col { border: none; border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); padding: 1rem; flex-direction: row; justify-content: center; gap: 1rem; min-width: unset; }
+    .delta-arrow { display: none; }
+    .weekly-grid { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .day-card { padding: 0.5rem 0.2rem; }
+    .day-max, .day-min { font-size: 11px; }
+    .historical-grid { grid-template-columns: 1fr; }
+    .temp-panel { padding: 1.5rem 1.25rem; }
+    .bridge-section { padding: 1.25rem 1.25rem; }
+    .cta-inmobiliaria { flex-direction: column; text-align: center; padding: 1.5rem 1.25rem; gap: 1rem; }
+    .cta-button { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<p style="padding:0 0 20px;font:400 13px Jost,sans-serif"><a href="/el-tiempo/" style="color:#C9A84C;text-decoration:none">← El tiempo en La Virgen de La Vega</a></p>
+<div class="widget-root">
+
+  <div class="header">
+    <div class="header-eyebrow">Refugio Climático Natural · Sierra de Gúdar</div>
+    <h1 class="header-title">En <em>La Vega</em> se duerme tapadito</h1>
+    <p class="header-sub">Temperatura ahora mismo — comparada con la costa levantina</p>
+  </div>
+
+  <div class="city-selector">
+    <button class="city-btn active" data-city="valencia" onclick="selectCity('valencia', this)">Valencia</button>
+    <button class="city-btn" data-city="castellon" onclick="selectCity('castellon', this)">Castellón</button>
+    <button class="city-btn" data-city="alicante" onclick="selectCity('alicante', this)">Alicante</button>
+    <button class="city-btn" data-city="murcia" onclick="selectCity('murcia', this)">Murcia</button>
+  </div>
+
+  <div class="comparator" id="comparator">
+    <div class="loading-state" style="grid-column: 1 / -1;">
+      <div class="spinner"></div>
+      <span>Consultando temperatura en tiempo real...</span>
+    </div>
+  </div>
+
+  <div class="status-bar" id="status-bar" style="display:none;">
+    <div class="status-dot"></div>
+    <span id="status-text">Datos en tiempo real · Open-Meteo</span>
+  </div>
+
+  <div class="argument-block" id="argument-block" style="display:none;">
+    <p class="argument-quote" id="argument-quote"></p>
+    <p class="argument-data" id="argument-data"></p>
+  </div>
+
+  <div class="cta-inmobiliaria" id="cta-inmobiliaria" style="display:none;">
+    <div class="cta-content">
+      <h3 class="cta-title">¿Te imaginas disfrutar de este frescor todo el año?</h3>
+      <p class="cta-text">Olvida las noches tropicales sin pegar ojo y el estrés de la costa. Encuentra tu hogar ideal en La Virgen de La Vega: tu propio refugio climático privado.</p>
+    </div>
+    <a href="/inmobiliaria/" class="cta-button">
+      Ver casas en la Vega →
+    </a>
+  </div>
+
+  <div class="weekly-section" id="weekly-section" style="display:none;">
+    <div class="section-label">Próximos 7 días · La Virgen de La Vega</div>
+    <div class="weekly-grid" id="weekly-grid"></div>
+  </div>
+
+  <div class="historical-section">
+    <div class="historical-title">Lo que dicen los datos históricos</div>
+    <p style="font-size:13px; color:var(--cream-muted); font-weight:300; margin-bottom:1rem; line-height:1.6;">
+      Mientras España batía récords históricos de calor en el verano de 2022, aquí las temperaturas nocturnas se mantenían por debajo de 17°C. Los datos hablan solos.
+    </p>
+    <div class="historical-grid">
+      <div>
+        <div class="hist-col-title">La Virgen de La Vega · 2022</div>
+        <div class="hist-row"><span class="hist-month">Junio</span><span><span class="hist-max">28°</span> / <span class="hist-min">14°</span></span></div>
+        <div class="hist-row"><span class="hist-month">Julio</span><span><span class="hist-max">28°</span> / <span class="hist-min">15°</span></span></div>
+        <div class="hist-row"><span class="hist-month">Agosto</span><span><span class="hist-max">28°</span> / <span class="hist-min">15°</span></span></div>
+        <div style="font-size:10px; color:var(--cream-muted); margin-top:8px; font-weight:300;">Fuente: AccuWeather · CP 44431</div>
+      </div>
+      <div>
+        <div class="hist-col-title">Valencia · verano 2022</div>
+        <div class="hist-row"><span class="hist-month">Junio</span><span><span class="hist-max">35°</span> / <span class="hist-min">23°</span></span></div>
+        <div class="hist-row"><span class="hist-month">Julio</span><span><span class="hist-max">41°</span> / <span class="hist-min">26°</span></span></div>
+        <div class="hist-row"><span class="hist-month">Agosto</span><span><span class="hist-max">38°</span> / <span class="hist-min">25°</span></span></div>
+        <div style="font-size:10px; color:var(--cream-muted); margin-top:8px; font-weight:300;">Julio 2022: el más caluroso de la historia</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bridge-section">
+    <div class="bridge-eyebrow">Explora el resto del país</div>
+    <p class="bridge-text">
+      La Virgen de La Vega no es una excepción. Es parte de una <em>red de 848 estaciones AEMET</em> repartidas por toda España que revelan dónde se puede dormir tapadito en pleno agosto, y dónde no hay tregua ni de noche.
+    </p>
+    <a href="https://prestigyo.github.io/refugio-climatico/mapa-estaciones/" target="_blank" rel="noopener" class="bridge-link">
+      Ver el mapa nacional
+      <span class="bridge-link-arrow">→</span>
+    </a>
+  </div>
+
+  <div class="footer-note">
+    Temperatura en tiempo real vía <a href="https://open-meteo.com" target="_blank">Open-Meteo</a> · Datos actualizados cada hora ·
+    <a href="https://alcaladelaselva.meteoibericosureste.com/#/" target="_blank">Estación meteorológica local</a>
+  </div>
+
+</div>
+
+<script>
+  const CITIES = {
+    valencia:   { name: 'Valencia', lat: 39.4699, lon: -0.3763, alt: '11 m' },
+    castellon:  { name: 'Castellón', lat: 39.9864, lon: -0.0513, alt: '28 m' },
+    alicante:   { name: 'Alicante', lat: 38.3453, lon: -0.4815, alt: '7 m' },
+    murcia:     { name: 'Murcia', lat: 37.9922, lon: -1.1307, alt: '43 m' },
+  };
+
+  const LAVEGA = { lat: 40.37181, lon: -0.7197202, alt: '1.403 m' };
+
+  const DAYS_ES = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const MONTHS_ES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+
+  let currentCity = 'valencia';
+  let weatherData = {};
+
+  function wmoDescription(code) {
+    const map = {
+      0:'Despejado', 1:'Casi despejado', 2:'Parcialmente nublado', 3:'Nublado',
+      45:'Niebla', 48:'Niebla con escarcha',
+      51:'Llovizna ligera', 53:'Llovizna moderada', 55:'Llovizna intensa',
+      61:'Lluvia ligera', 63:'Lluvia moderada', 65:'Lluvia intensa',
+      71:'Nieve ligera', 73:'Nieve moderada', 75:'Nieve intensa',
+      80:'Chubascos ligeros', 81:'Chubascos moderados', 82:'Chubascos fuertes',
+      85:'Nevadas ligeras', 86:'Nevadas intensas',
+      95:'Tormenta', 96:'Tormenta con granizo', 99:'Tormenta intensa',
+    };
+    return map[code] || '—';
+  }
+
+  async function fetchWeather(lat, lon) {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weathercode,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=Europe%2FMadrid&forecast_days=7`;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('API error');
+    return r.json();
+  }
+
+  async function loadData() {
+    try {
+      const city = CITIES[currentCity];
+      const [vegaData, cityData] = await Promise.all([
+        fetchWeather(LAVEGA.lat, LAVEGA.lon),
+        fetchWeather(city.lat, city.lon)
+      ]);
+      weatherData = { vega: vegaData, city: cityData, cityInfo: city };
+      renderComparator();
+      renderWeekly(vegaData);
+    } catch(e) {
+      document.getElementById('comparator').innerHTML = `
+        <div class="loading-state" style="grid-column:1/-1; flex-direction:column; gap:6px;">
+          <span style="color:var(--cream-dim)">No se pudo conectar con el servidor de datos</span>
+          <span style="font-size:11px;">Comprueba tu conexión e intenta de nuevo</span>
+        </div>`;
+    }
+  }
+
+  function renderComparator() {
+    const { vega, city, cityInfo } = weatherData;
+    const tv = vega.current.temperature_2m;
+    const tc = city.current.temperature_2m;
+    const delta = Math.round(Math.abs(tc - tv));
+    const isHotter = tc > tv;
+
+    const vegaFeels = vega.current.apparent_temperature;
+    const cityFeels = city.current.apparent_temperature;
+    const vegaHum = vega.current.relative_humidity_2m;
+    const cityHum = city.current.relative_humidity_2m;
+    const vegaWind = Math.round(vega.current.wind_speed_10m);
+    const cityWind = Math.round(city.current.wind_speed_10m);
+
+    const vegaMax = Math.round(vega.daily.temperature_2m_max[0]);
+    const vegaMin = Math.round(vega.daily.temperature_2m_min[0]);
+    const cityMax = Math.round(city.daily.temperature_2m_max[0]);
+    const cityMin = Math.round(city.daily.temperature_2m_min[0]);
+
+    const now = new Date();
+    const timeStr = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+
+    document.getElementById('comparator').innerHTML = `
+      <div class="temp-panel hot">
+        <div>
+          <span class="panel-tag tag-hot">Costa levantina</span>
+          <div class="panel-city-name">${wmoDescription(city.current.weathercode)}</div>
+          <div class="panel-location">${cityInfo.name}</div>
+        </div>
+        <div>
+          <div class="panel-temp-big">${Math.round(tc)}<span style="font-size:2rem;font-weight:400">°</span></div>
+          <div class="panel-feels">Sensación ${Math.round(cityFeels)}°</div>
+          <div class="panel-meta">
+            <div class="panel-meta-row"><span>Máx / Mín hoy</span><span class="panel-meta-val">${cityMax}° / ${cityMin}°</span></div>
+            <div class="panel-meta-row"><span>Humedad</span><span class="panel-meta-val">${cityHum}%</span></div>
+            <div class="panel-meta-row"><span>Viento</span><span class="panel-meta-val">${cityWind} km/h</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="delta-col">
+        <div class="delta-label">diferencia</div>
+        <div class="delta-value">${delta}<span class="delta-unit">°</span></div>
+        <div class="delta-arrow">↓</div>
+        <div class="delta-label">menos calor</div>
+      </div>
+
+      <div class="temp-panel cool">
+        <div>
+          <span class="panel-tag tag-cool">Refugio climático</span>
+          <div class="panel-city-name">${wmoDescription(vega.current.weathercode)}</div>
+          <div class="panel-location">La Virgen de La Vega</div>
+        </div>
+        <div>
+          <div class="panel-temp-big">${Math.round(tv)}<span style="font-size:2rem;font-weight:400">°</span></div>
+          <div class="panel-feels">Sensación ${Math.round(vegaFeels)}°</div>
+          <div class="panel-meta">
+            <div class="panel-meta-row"><span>Máx / Mín hoy</span><span class="panel-meta-val">${vegaMax}° / ${vegaMin}°</span></div>
+            <div class="panel-meta-row"><span>Humedad</span><span class="panel-meta-val">${vegaHum}%</span></div>
+            <div class="panel-meta-row"><span>Altitud</span><span class="panel-meta-val">1.403 m</span></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('status-bar').style.display = 'flex';
+    document.getElementById('status-text').textContent = `Actualizado hoy a las ${timeStr} · Open-Meteo`;
+
+    renderArgument(tv, tc, delta, cityInfo.name, vegaMin, cityMin);
+
+    document.getElementById('argument-block').style.display = 'block';
+    document.getElementById('cta-inmobiliaria').style.display = 'flex'; // Activa el bloque de conversión inmobiliaria
+    document.getElementById('weekly-section').style.display = 'block';
+  }
+
+  function renderArgument(tv, tc, delta, cityName, vegaMin, cityMin) {
+    let quote, data;
+    const nightDelta = Math.round(Math.abs(cityMin - vegaMin));
+
+    if (delta >= 15) {
+      quote = `Mientras en ${cityName} el asfalto acumula calor y el aire acondicionado trabaja a pleno rendimiento, aquí la brisa de pinar basta para estar cómodo.`;
+    } else if (delta >= 8) {
+      quote = `${delta} grados de diferencia. No es un dato meteorológico, es calidad de vida. La diferencia entre dormir con ventilador y dormir con una manta ligera.`;
+    } else {
+      quote = `El verdadero refugio se nota de noche: cuando ${cityName} sigue rozando los ${Math.round(cityMin)}°, aquí la temperatura baja a ${Math.round(vegaMin)}° y el sueño es reparador.`;
+    }
+
+    data = `<strong>${Math.round(tv)}°</strong> ahora mismo en La Vega frente a <strong>${Math.round(tc)}°</strong> en ${cityName}. 
+    Por la noche, la diferencia es aún más significativa: La Vega ronda los <strong>${Math.round(vegaMin)}°</strong>, 
+    mientras que ${cityName} difícilmente baja de <strong>${Math.round(cityMin)}°</strong>. 
+    Esa diferencia de <strong>${nightDelta}°</strong> en la temperatura mínima es la que convierte el descanso nocturno en algo cualitativamente distinto.`;
+
+    document.getElementById('argument-quote').textContent = `"${quote}"`;
+    document.getElementById('argument-data').innerHTML = data;
+  }
+
+  function renderWeekly(vegaData) {
+    const today = new Date();
+    const grid = document.getElementById('weekly-grid');
+    grid.innerHTML = '';
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(today);
+      d.setDate(today.getDate() + i);
+      const dayName = DAYS_ES[d.getDay()];
+      const max = Math.round(vegaData.daily.temperature_2m_max[i]);
+      const min = Math.round(vegaData.daily.temperature_2m_min[i]);
+      const isToday = i === 0;
+      grid.innerHTML += `
+        <div class="day-card ${isToday ? 'today' : ''}">
+          <div class="day-name">${isToday ? 'Hoy' : dayName}</div>
+          <div class="day-max">${max}°</div>
+          <div class="day-sep">—</div>
+          <div class="day-min">${min}°</div>
+        </div>`;
+    }
+  }
+
+  async function selectCity(city, btn) {
+    document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCity = city;
+
+    document.getElementById('comparator').innerHTML = `
+      <div class="loading-state" style="grid-column:1/-1;">
+        <div class="spinner"></div>
+        <span>Cargando datos de ${CITIES[city].name}...</span>
+      </div>`;
+    document.getElementById('argument-block').style.display = 'none';
+    document.getElementById('cta-inmobiliaria').style.display = 'none';
+    document.getElementById('status-bar').style.display = 'none';
+
+    await loadData();
+  }
+
+  // Inicializar
+  loadData();
+</script>
+</body>
+</html>

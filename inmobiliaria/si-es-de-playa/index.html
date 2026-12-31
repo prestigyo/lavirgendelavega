@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Si es de playa, no se venga a la montaña · Calculadora de idoneidad inmobiliaria</title>
+  <meta name="description" content="Cuestionario para comparar si te encaja más una casa en La Virgen de La Vega, en Dénia y Jávea o en Valencia, según tu presupuesto y tu forma de vivir." />
+  <link rel="canonical" href="https://www.lavirgendelavega.es/inmobiliaria/si-es-de-playa/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:           #0F0E0C;
+      --bg-card:      #161412;
+      --bg-surface:   #1C1A17;
+      --bg-input:     #211F1B;
+      --border:       #2C2924;
+      --border-hover: #3d3830;
+      --gold:         #C9A84C;
+      --gold-light:   #DFC27A;
+      --gold-dim:     rgba(201,168,76,0.15);
+      --cream:        #EDE8DF;
+      --cream-dim:    rgba(237,232,223,0.55);
+      --cream-faint:  rgba(237,232,223,0.25);
+      --white:        #FAFAF8;
+      --red:          #C0392B;
+      --red-dim:      rgba(192,57,43,0.15);
+      --green:        #4CAF76;
+      --green-dim:    rgba(76,175,118,0.12);
+      --amber:        #E8A838;
+      --amber-dim:    rgba(232,168,56,0.12);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Jost', system-ui, sans-serif;
+      --radius:       6px;
+      --radius-lg:    12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .logo span {
+      color: var(--cream-dim);
+      font-weight: 300;
+      font-size: 11px;
+      display: block;
+      font-family: var(--font-body);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: -2px;
+    }
+    .header-tag {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 48px 32px 28px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.5vw, 50px);
+      font-weight: 300;
+      line-height: 1.12;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero p {
+      font-size: 13.5px;
+      color: var(--cream-dim);
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    /* LAYOUT */
+    .main-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px 64px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .card-header .step-num {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      border: 1px solid var(--gold-dim);
+      padding: 2px 8px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+    .card-header h2 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--white);
+    }
+    .card-body { padding: 22px; }
+
+    /* BUDGET */
+    .budget-label {
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .budget-display {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+    .budget-display .suffix {
+      font-size: 18px;
+      color: var(--cream-dim);
+      font-weight: 300;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      border-radius: 99px;
+      outline: none;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      background: var(--gold);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 0 4px var(--gold-dim);
+      transition: box-shadow 0.2s;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      box-shadow: 0 0 0 7px var(--gold-dim);
+    }
+    .budget-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--cream-faint);
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .budget-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .budget-input-row label { font-size: 12px; color: var(--cream-dim); }
+    .budget-input-row input[type="number"] {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 14px;
+      padding: 7px 10px;
+      width: 150px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .budget-input-row input[type="number"]:focus { border-color: var(--gold); }
+
+    /* QUESTIONS */
+    .questions-list { display: flex; flex-direction: column; gap: 16px; }
+    .question-group {
+      padding: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.2s;
+    }
+    .question-group:hover { border-color: var(--border-hover); }
+    .question-label {
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+      display: block;
+      font-weight: 600;
+    }
+    .question-text {
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--white);
+      margin-bottom: 12px;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+    .options-grid { display: flex; flex-direction: column; gap: 7px; }
+    .option-btn {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      color: var(--cream-dim);
+      line-height: 1.5;
+      transition: all 0.18s ease;
+      width: 100%;
+    }
+    .option-btn:hover {
+      border-color: var(--gold);
+      color: var(--cream);
+      background: rgba(201,168,76,0.05);
+    }
+    .option-btn.selected {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+      color: var(--cream);
+    }
+    .option-indicator {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s;
+    }
+    .option-btn.selected .option-indicator {
+      border-color: var(--gold);
+      background: var(--gold);
+    }
+    .option-btn.selected .option-indicator::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      background: var(--bg);
+      border-radius: 50%;
+    }
+    .option-tag {
+      flex-shrink: 0;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid currentColor;
+      padding: 2px 6px;
+      border-radius: 99px;
+      margin-top: 3px;
+      opacity: 0.55;
+    }
+
+    /* CALC BUTTON */
+    .calc-btn {
+      width: 100%;
+      padding: 15px 24px;
+      background: var(--gold);
+      color: var(--bg);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 18px;
+    }
+    .calc-btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.25);
+    }
+    .calc-btn:active { transform: translateY(0); }
+
+    /* RESULTS COLUMN */
+    .results-col {
+      position: sticky;
+      top: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* BUDGET SUMMARY */
+    .budget-summary {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+    .bs-title {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-bottom: 12px;
+    }
+    .bs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .bs-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+    }
+    .bs-item-label {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream-faint);
+      margin-bottom: 3px;
+    }
+    .bs-item-val {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+    .bs-item-val.gold { color: var(--gold); }
+    .bs-item-val.small { font-size: 13px; }
+
+    /* RESULTS CARD */
+    .results-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .results-placeholder {
+      padding: 44px 22px;
+      text-align: center;
+    }
+    .results-placeholder .icon {
+      font-size: 36px;
+      margin-bottom: 10px;
+      opacity: 0.35;
+    }
+    .results-placeholder p {
+      font-size: 12.5px;
+      color: var(--cream-faint);
+      line-height: 1.65;
+    }
+
+    /* ALERT BAR */
+    .alert-bar {
+      padding: 10px 20px;
+      background: var(--red-dim);
+      border-bottom: 1px solid rgba(192,57,43,0.3);
+      font-size: 12px;
+      color: #e87070;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .alert-bar.show { display: flex; }
+
+    /* WINNER BANNER */
+    .winner-banner {
+      padding: 22px 22px 18px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.11), rgba(201,168,76,0.03));
+      border-bottom: 1px solid var(--border);
+      display: none;
+    }
+    .winner-banner.show { display: block; }
+    .winner-label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .winner-name {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+    .winner-pct {
+      font-size: 12.5px;
+      color: var(--gold);
+    }
+
+    /* BARS */
+    .bars-section {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: none;
+    }
+    .bars-section.show { display: block; }
+    .bars-title {
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--cream-faint);
+      margin-bottom: 14px;
+    }
+    .bar-row { margin-bottom: 13px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+    }
+    .bar-zone { font-size: 12px; font-weight: 500; color: var(--cream); }
+    .bar-zone-pct {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+    .bar-zone-pct.top { color: var(--gold); }
+    .bar-track {
+      height: 5px;
+      background: var(--bg-surface);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      width: 0%;
+      transition: width 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .bar-fill.winner  { background: var(--gold); }
+    .bar-fill.second  { background: rgba(201,168,76,0.4); }
+    .bar-fill.third   { background: rgba(201,168,76,0.18); }
+    .bar-fill.blocked { background: var(--red); opacity: 0.45; }
+    .bar-badge {
+      display: inline-block;
+      font-size: 9px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 99px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .bar-badge.ok    { background: var(--green-dim); color: var(--green); }
+    .bar-badge.warn  { background: var(--amber-dim); color: var(--amber); }
+    .bar-badge.block { background: var(--red-dim); color: #e87070; }
+
+    /* PNB GRID */
+    .pnb-header {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-faint);
+      padding: 0 22px 8px;
+      display: none;
+    }
+    .pnb-header.show { display: block; }
+    .pnb-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      padding: 0 22px 18px;
+      display: none;
+    }
+    .pnb-grid.show { display: grid; }
+    .pnb-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 10px;
+      text-align: center;
+    }
+    .pnb-item.blocked { opacity: 0.38; }
+    .pnb-zone-label {
+      font-size: 9px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cream-faint);
+      margin-bottom: 3px;
+    }
+    .pnb-val {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+    .pnb-val.blocked-val { color: #e87070; font-size: 11px; }
+
+    /* DIAGNOSTICS */
+    .diagnostics-section {
+      padding: 18px 22px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .diagnostics-section.show { display: flex; }
+    .diag-block {
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      border-left: 3px solid;
+    }
+    .diag-block.gold  { border-color: var(--gold);  background: var(--gold-dim); }
+    .diag-block.red   { border-color: #C0392B;       background: var(--red-dim); }
+    .diag-block.green { border-color: var(--green);  background: var(--green-dim); }
+    .diag-block.amber { border-color: var(--amber);  background: var(--amber-dim); }
+    .diag-block-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .diag-block.gold  .diag-block-title { color: var(--gold); }
+    .diag-block.red   .diag-block-title { color: #e87070; }
+    .diag-block.green .diag-block-title { color: var(--green); }
+    .diag-block.amber .diag-block-title { color: var(--amber); }
+    .diag-block-text { font-size: 12px; color: var(--cream-dim); line-height: 1.65; }
+
+    /* DIVIDERS */
+    .sep { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 32px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--cream-faint);
+      letter-spacing: 0.05em;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      header { padding: 14px 18px; }
+      .hero { padding: 28px 18px 18px; }
+      .main-grid {
+        grid-template-columns: 1fr;
+        padding: 0 18px 56px;
+      }
+      .results-col { position: static; order: -1; }
+      .pnb-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeInUp 0.35s ease forwards; }
+
+    @keyframes pulse-gold {
+      0%   { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+      70%  { box-shadow: 0 0 0 10px rgba(201,168,76,0); }
+      100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); }
+    }
+    .pulse { animation: pulse-gold 0.6s ease; }
+  </style>
+</head>
+<body>
+<p style="padding:12px 32px;font:400 13px Jost,sans-serif"><a href="/inmobiliaria/" style="color:#C9A84C;text-decoration:none">← Inmobiliaria en La Virgen de La Vega</a></p>
+
+  <header>
+    <div class="logo">
+      Lowesting
+      <span>Consultoría Inmobiliaria</span>
+    </div>
+    <div class="header-tag">Diagnóstico Patrimonial · v2.0</div>
+  </header>
+
+  <div class="hero">
+    <h1>¿Dónde debe <em>invertir</em><br>su familia?</h1>
+    <p>Una herramienta de diagnóstico bioclimático, financiero y patrimonial. Destruye el mito del precio medio estadístico. Complete el cuestionario y obtenga el veredicto profesional.</p>
+  </div>
+
+  <div class="main-grid">
+
+    <!-- COLUMNA FORMULARIO -->
+    <div class="form-col">
+
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-header">
+          <span class="step-num">Capital</span>
+          <h2>Presupuesto Total Disponible</h2>
+        </div>
+        <div class="card-body">
+          <span class="budget-label">Arrastre el slider o introduzca la cifra exacta</span>
+          <div class="budget-display" id="budgetDisplay">200.000 <span class="suffix">€</span></div>
+          <input type="range" id="budgetSlider" min="50000" max="600000" step="5000" value="200000" />
+          <div class="budget-ticks">
+            <span>50.000 €</span><span>200.000 €</span><span>400.000 €</span><span>600.000 €</span>
+          </div>
+          <div class="budget-input-row">
+            <label>Valor exacto:</label>
+            <input type="number" id="budgetInput" min="50000" max="600000" value="200000" />
+            <span style="color:var(--cream-dim);">€</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="step-num">Perfil</span>
+          <h2>Cuestionario de Idoneidad</h2>
+        </div>
+        <div class="card-body">
+          <div class="questions-list" id="questionsContainer"></div>
+          <button class="calc-btn" onclick="calcular()">⟶ Generar Diagnóstico Patrimonial</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COLUMNA RESULTADOS -->
+    <div class="results-col">
+
+      <div class="budget-summary">
+        <div class="bs-title">Análisis de Presupuesto Neto</div>
+        <div class="bs-grid">
+          <div class="bs-item">
+            <div class="bs-item-label">Presupuesto Bruto</div>
+            <div class="bs-item-val gold" id="bsTotal">200.000 €</div>
+          </div>
+          <div class="bs-item">
+            <div class="bs-item-label">−12% Gastos Legales</div>
+            <div class="bs-item-val small" id="bsGastos">−24.000 €</div>
+          </div>
+          <div class="bs-item">
+            <div class="bs-item-label">PNB Montaña (−18k€)</div>
+            <div class="bs-item-val small" id="bsVega">—</div>
+          </div>
+          <div class="bs-item">
+            <div class="bs-item-label">PNB Costa / Urbano (−6k€)</div>
+            <div class="bs-item-val small" id="bsCosta">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-card" id="resultsCard">
+
+        <div class="results-placeholder" id="placeholder">
+          <div class="icon">◎</div>
+          <p>Complete el formulario y pulse <strong style="color:var(--gold)">Generar Diagnóstico</strong> para obtener el veredicto profesional.</p>
+        </div>
+
+        <div class="alert-bar" id="alertBar">
+          <strong>⚠</strong><span id="alertText"></span>
+        </div>
+
+        <div class="winner-banner" id="winnerBanner">
+          <div class="winner-label">★ Destino Recomendado</div>
+          <div class="winner-name" id="winnerName">—</div>
+          <div class="winner-pct" id="winnerPct"></div>
+        </div>
+
+        <hr class="sep" id="sep1" style="display:none;" />
+
+        <div class="bars-section" id="barsSection">
+          <div class="bars-title">Índice de Idoneidad por Zona</div>
+
+          <div class="bar-row">
+            <div class="bar-meta">
+              <div><span class="bar-zone">La Virgen de la Vega</span><span class="bar-badge" id="badgeVega"></span></div>
+              <div class="bar-zone-pct" id="pctVega">—</div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="fillVega"></div></div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-meta">
+              <div><span class="bar-zone">Dénia / Jávea</span><span class="bar-badge" id="badgeCosta"></span></div>
+              <div class="bar-zone-pct" id="pctCosta">—</div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="fillCosta"></div></div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-meta">
+              <div><span class="bar-zone">Valencia / Periferia</span><span class="bar-badge" id="badgeValencia"></span></div>
+              <div class="bar-zone-pct" id="pctValencia">—</div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="fillValencia"></div></div>
+          </div>
+        </div>
+
+        <hr class="sep" id="sep2" style="display:none;" />
+
+        <div class="pnb-header" id="pnbLabel">Presupuesto Neto de Búsqueda por Zona</div>
+        <div class="pnb-grid" id="pnbGrid">
+          <div class="pnb-item" id="pnbVegaBox">
+            <div class="pnb-zone-label">Vega · Montaña</div>
+            <div class="pnb-val" id="pnbVegaVal">—</div>
+          </div>
+          <div class="pnb-item" id="pnbCostaBox">
+            <div class="pnb-zone-label">Dénia / Jávea</div>
+            <div class="pnb-val" id="pnbCostaVal">—</div>
+          </div>
+          <div class="pnb-item" id="pnbValenciaBox">
+            <div class="pnb-zone-label">Valencia</div>
+            <div class="pnb-val" id="pnbValenciaVal">—</div>
+          </div>
+        </div>
+
+        <hr class="sep" id="sep3" style="display:none;" />
+
+        <div class="diagnostics-section" id="diagnosticsSection"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    <strong style="color:var(--gold)">Lowesting</strong> · Consultoría Inmobiliaria ·
+    <a href="mailto:ramon.gimenez@colaborador.huspy.io">ramon.gimenez@colaborador.huspy.io</a> ·
+    <a href="https://wa.me/34607818890">WhatsApp Ramón</a><br/>
+    <span style="opacity:.45;margin-top:4px;display:block;">Herramienta de diagnóstico profesional. Los resultados orientan la recomendación; no constituyen asesoramiento legal ni financiero.</span>
+  </footer>
+
+  <script>
+  // ═══════════════════════════════════════════════════════
+  // BASE DE CONOCIMIENTO DE MERCADO POR ZONA
+  // Datos cualitativos y umbrales reales (no precio/m²)
+  // ═══════════════════════════════════════════════════════
+  const MERCADO = {
+    vega: {
+      nombre: 'La Virgen de la Vega',
+      escasez: 'MUY ALTA',        // Oferta transaccionable real: <15 inmuebles en el mercado eficiente
+      liquidez: 'BAJA',           // Days on Market: >9 meses para producto deficiente, <30 días para el bueno
+      umbralApartamento: 120000,  // Apartamento eficiente post-2007
+      umbralUnifamiliar: 180000,  // Adosado/unifamiliar habitable sin reforma integral
+      colchonConfort: 18000,      // CAPEX obligatorio: aislamiento + chimenea/pellets
+      opexInvierno: 'MODERADO',   // Con buena casa: controlable. Con mala casa: ruinoso
+      opexVerano: 'MÍNIMO',       // Sin A/A necesario. La amplitud térmica nocturna es la solución
+      actividades: ['Esquí en Valdelinares (15 min)', 'Senderismo y rutas de montaña', 'Micología (setas, otoño)', 'Turismo rural y gastronomía aragonesa', 'Ciclismo de montaña', 'Astroturismo (cielo sin contaminación)', 'Pesca deportiva en ríos de truchas', 'Excursiones a Gúdar y Javalambre'],
+      sacrificios: ['Sin acceso a playa (≥2h en coche)', 'Sin restauración de nivel durante la semana en temporada baja', 'Acceso invernal requiere vehículo adecuado o cadenas', 'Baja liquidez del activo si hay que vender rápido', 'Menor variedad de ocio urbano y servicios cotidianos'],
+      ventajaClave: 'Calidad de sueño en verano sin A/A. Amplitud térmica natural: calor a las 3pm, manta a las 10pm. La única zona donde el verano se resuelve sin tecnología.',
+      riesgoStock: 'El stock enquistado en portales (casas de los 80-90) es una trampa energética. Calentar a 1.200m de altitud con muros sin aislamiento y carpinterías simples puede costar 400-600€/mes en invierno. Comprar mal aquí es comprar una nevera cara.'
+    },
+    costa: {
+      nombre: 'Dénia / Jávea',
+      escasez: 'ALTA en Jávea · MEDIA en Dénia',
+      liquidez: 'MEDIA',          // 3-6 meses para producto estándar, <1 mes para producto premium
+      umbralDenia: 190000,
+      umbralJavea: 250000,
+      colchonConfort: 6000,       // A/A Inverter eficiente
+      opexInvierno: 'SIGNIFICATIVO', // Humedad >70% obliga a calefacción + deshumidificador
+      opexVerano: 'ALTO',         // A/A imprescindible después de las 22h (cese del embat)
+      actividades: ['Náutica (velero, kayak, paddle surf)', 'Playas y calas de acceso controlado', 'Restauración premium y gastronomía de costa', 'Rutas de senderismo por cap de Sant Antoni', 'Golf en urbanizaciones cercanas', 'Mercados y vida de pueblo en Dénia', 'Puerto deportivo con ambiente todo el año (Jávea)', 'Ruta del vino de Alicante'],
+      sacrificios: ['Precio/m² de los más altos de la Comunitat', 'A/A imprescindible en julio-agosto (noches tropicales sin viento a partir de las 22h)', 'Masificación extrema en agosto', 'En invierno: urbanizaciones de primera línea con <5% de ocupación (síndrome Florazar)', 'Regulación de alquiler turístico en revisión continua', 'Coste comunitario elevado en zonas con piscina y zonas comunes'],
+      ventajaClave: 'La estrategia de arbitraje (Efecto Asturias): disfrutar la costa en primavera, otoño e invierno náutico, y alquilar agosto a precio de oro para financiar las vacaciones en el norte. El activo se autofinancia.',
+      riesgoStock: 'Con presupuesto ajustado, el producto habitable en Jávea no existe. En Dénia puede haber apartamentos de los 80-90 con reformas pendientes, coste comunitario alto y calificación energética E-G que disparan el OPEX.'
+    },
+    valencia: {
+      nombre: 'Valencia / Periferia Metropolitana',
+      escasez: 'BAJA',           // Amplia oferta, múltiples tipologías y rangos de precio
+      liquidez: 'MUY ALTA',      // Days on Market: <90 días en todas las tipologías
+      umbralMin: 90000,
+      colchonConfort: 6000,
+      opexInvierno: 'BAJO',      // Inviernos suaves, calefacción puntual
+      opexVerano: 'MODERADO',    // A/A necesario en interior, pero no tan agresivo como la costa
+      actividades: ['Playas del litoral a 30-40 min en coche', 'Oferta cultural, restauración y ocio urbano completo', 'L\'Albufera y parques naturales próximos', 'Servicios completos todo el año', 'Centros comerciales, sanidad y educación de referencia', 'Conexión AVE con Madrid y aeropuerto internacional', 'Mercado de alquiler profundo: estudiantes, profesionales, familias'],
+      sacrificios: ['No es un destino vacacional con identidad propia', 'Si busca playa en primera línea, necesitará un segundo desplazamiento', 'Menor exclusividad y romantismo que las otras opciones', 'Precio en zonas premium ya equiparable a ciudades europeas', 'Sin actividades de naturaleza "salvaje" en radio inmediato'],
+      ventajaClave: 'La máxima liquidez del activo: si la situación familiar o económica cambia, se vende o se alquila en semanas. Ninguna zona vacacional ofrece esta seguridad de salida.',
+      riesgoStock: 'El riesgo principal es comprar en periferia sin conectividad real o en barrios con escasa oferta de servicios. En Valencia ciudad, la revalorización está muy concentrada en zonas concretas.'
+    }
+  };
+
+  // ═══════════════════════════════════════════════════════
+  // DEFINICIÓN DE PREGUNTAS (CORREGIDAS)
+  // ═══════════════════════════════════════════════════════
+  const PREGUNTAS = [
+    {
+      // Q2 CORREGIDA: contraste real entre los dos tipos de frío/calor
+      id: 'q2', label: 'Pregunta 1 · Confort Climático',
+      texto: '¿Qué tipo de clima prefiere para descansar?',
+      opciones: [
+        {
+          id: 'q2a',
+          texto: 'Prefiero el frío intenso pero seco de montaña. En verano duermo con ventana abierta y manta; en invierno con buena ropa y chimenea. El calor húmedo me resulta insoportable.',
+          tag: 'Frío seco / Montaña'
+        },
+        {
+          id: 'q2b',
+          texto: 'Prefiero el frío suave pero húmedo de la costa. El invierno mediterráneo es templado y me gusta. En verano asumo el calor y me apoyo en el aire acondicionado cuando hace falta.',
+          tag: 'Templado húmedo / Costa'
+        },
+      ]
+    },
+    {
+      // Q3 CORREGIDA: añadida opción "todo el año" + opciones más claras
+      id: 'q3', label: 'Pregunta 2 · Uso Anual',
+      texto: '¿Durante cuántos meses al año planea usar activamente la propiedad?',
+      opciones: [
+        {
+          id: 'q3a',
+          texto: 'Todo el año: quiero una segunda residencia de uso habitual, no solo estival. Fines de semana, puentes y vacaciones en todas las estaciones.',
+          tag: 'Uso todo el año'
+        },
+        {
+          id: 'q3b',
+          texto: 'Temporada ampliada: verano más fines de semana puntuales en invierno (esquí, naturaleza, náutica). Unos 5-7 meses de uso real.',
+          tag: 'Temporada ampliada'
+        },
+        {
+          id: 'q3c',
+          texto: 'Solo verano: de junio a septiembre exclusivamente. El resto del año la casa permanece cerrada.',
+          tag: 'Solo verano'
+        },
+      ]
+    },
+    {
+      id: 'q4', label: 'Pregunta 3 · Actividad Invernal',
+      texto: 'Cuando usa la propiedad fuera del verano, ¿qué busca principalmente?',
+      opciones: [
+        { id: 'q4a', texto: 'Esquí, senderismo y actividades de montaña. Conexión con la naturaleza y desconexión del ruido urbano.', tag: 'Montaña / Naturaleza' },
+        { id: 'q4b', texto: 'Puerto, velero, calas tranquilas y restauración de nivel. La vida náutica sin la masificación del verano.', tag: 'Náutico / Puerto' },
+        { id: 'q4c', texto: 'No aplica. La casa no se utilizará en invierno bajo ningún concepto.', tag: 'No aplica' },
+      ]
+    },
+    {
+      id: 'q5', label: 'Pregunta 4 · Estrategia Veraniega',
+      texto: '¿Cómo gestionará la propiedad en julio y agosto?',
+      opciones: [
+        { id: 'q5a', texto: 'La reservo para mi familia. No la alquilo en verano bajo ninguna circunstancia.', tag: 'Uso familiar propio' },
+        { id: 'q5b', texto: 'Estoy dispuesto a alquilarla en agosto a precio de mercado premium y aprovechar para ir a veranear al norte (Asturias, País Vasco, Pirineo). El activo se paga solo.', tag: '★ Efecto Asturias' },
+      ]
+    },
+    {
+      id: 'q6', label: 'Pregunta 5 · Estilo de Vida',
+      texto: '¿Qué define mejor su modelo de uso ideal?',
+      opciones: [
+        { id: 'q6a', texto: 'Naturaleza, silencio y desconexión. Reuniones familiares amplias, niños corriendo, aire puro y sin necesidad de servicios sofisticados cerca.', tag: 'Naturaleza / Familia' },
+        { id: 'q6b', texto: 'Costa, mar y actividad náutica. El velero, las calas, el puerto y la restauración de nivel son innegociables para mí.', tag: 'Náutico / Costa' },
+        { id: 'q6c', texto: 'Pragmatismo: quiero un activo que se revalorice, que pueda alquilar o vender fácilmente y que no me genere complicaciones de gestión.', tag: 'Inversión líquida' },
+      ]
+    },
+    {
+      id: 'q7', label: 'Pregunta 6 · Movilidad',
+      texto: '¿Con qué vehículo accederá habitualmente a la propiedad?',
+      opciones: [
+        { id: 'q7a', texto: 'Dispongo de SUV, 4x4 o vehículo con neumáticos todo clima. Las carreteras de montaña en invierno no me generan inquietud.', tag: 'Movilidad todo terreno' },
+        { id: 'q7b', texto: 'Coche utilitario convencional. Prefiero accesos por autopista sin preocupaciones por la nieve o el hielo.', tag: 'Solo asfalto limpio' },
+      ]
+    },
+    {
+      // Q7 REFORMULADA: disposición a invertir en calefacción para disfrutar en invierno
+      id: 'q8', label: 'Pregunta 7 · Inversión en Confort Invernal',
+      texto: 'Si va a usar la propiedad en invierno, ¿está dispuesto a asumir el coste de calefacción necesario para disfrutarla con confort real?',
+      opciones: [
+        {
+          id: 'q8a',
+          texto: 'Sí, estoy dispuesto a pagar lo que cueste calentar bien la casa para disfrutarla en invierno. El confort no se negocia y lo valoro como parte del coste de uso.',
+          tag: 'Confort invernal prioridad'
+        },
+        {
+          id: 'q8b',
+          texto: 'No. Prefiero evitar facturas energéticas altas. Si tengo que gastar mucho en calefacción para usarla, prefiero que la casa esté cerrada en invierno.',
+          tag: 'Minimizar gasto invernal'
+        },
+      ]
+    },
+    {
+      id: 'q9', label: 'Pregunta 8 · Estaciones de Oro',
+      texto: '¿Tiene disponibilidad para disfrutar la propiedad en primavera y otoño?',
+      opciones: [
+        { id: 'q9a', texto: 'Sí. Mayo-junio y septiembre-octubre son meses en que puedo escaparme con flexibilidad. Y son las mejores épocas de cualquier zona.', tag: 'Alta disponibilidad' },
+        { id: 'q9b', texto: 'No. Mi uso está condicionado exclusivamente a vacaciones escolares: verano y Navidad/Semana Santa.', tag: 'Solo vacaciones escolares' },
+      ]
+    },
+  ];
+
+  const selecciones = {};
+
+  // ═══════════════════════════════════════════════════════
+  // RENDER PREGUNTAS
+  // ═══════════════════════════════════════════════════════
+  function renderPreguntas() {
+    const container = document.getElementById('questionsContainer');
+    container.innerHTML = '';
+    PREGUNTAS.forEach(p => {
+      const group = document.createElement('div');
+      group.className = 'question-group';
+      group.innerHTML = `<span class="question-label">${p.label}</span><div class="question-text">${p.texto}</div>`;
+      const optsGrid = document.createElement('div');
+      optsGrid.className = 'options-grid';
+      p.opciones.forEach(o => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn' + (selecciones[p.id] === o.id ? ' selected' : '');
+        btn.type = 'button';
+        btn.innerHTML = `<div class="option-indicator"></div><div style="flex:1;">${o.texto}</div><span class="option-tag">${o.tag}</span>`;
+        btn.onclick = () => {
+          selecciones[p.id] = o.id;
+          optsGrid.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          if (document.getElementById('winnerBanner').classList.contains('show')) calcular();
+        };
+        optsGrid.appendChild(btn);
+      });
+      group.appendChild(optsGrid);
+      container.appendChild(group);
+    });
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // BUDGET UTILS
+  // ═══════════════════════════════════════════════════════
+  function formatEuro(n) { return n.toLocaleString('es-ES') + ' €'; }
+
+  function syncBudget(value) {
+    value = Math.max(50000, Math.min(600000, parseInt(value) || 50000));
+    document.getElementById('budgetSlider').value = value;
+    document.getElementById('budgetInput').value  = value;
+    document.getElementById('budgetDisplay').innerHTML = value.toLocaleString('es-ES') + ' <span class="suffix">€</span>';
+    updateBudgetSummary(value);
+    if (document.getElementById('winnerBanner').classList.contains('show')) calcular();
+  }
+
+  function updateBudgetSummary(P) {
+    const gastos   = Math.round(P * 0.12);
+    const pnbVega  = Math.round(P * 0.88) - 18000;
+    const pnbCosta = Math.round(P * 0.88) - 6000;
+    document.getElementById('bsTotal').textContent  = formatEuro(P);
+    document.getElementById('bsGastos').textContent = '−' + formatEuro(gastos);
+    document.getElementById('bsVega').textContent   = pnbVega  > 0 ? formatEuro(pnbVega)  : 'Insuficiente';
+    document.getElementById('bsCosta').textContent  = pnbCosta > 0 ? formatEuro(pnbCosta) : 'Insuficiente';
+  }
+
+  document.getElementById('budgetSlider').addEventListener('input', e => syncBudget(e.target.value));
+  document.getElementById('budgetInput').addEventListener('input',  e => syncBudget(e.target.value));
+  syncBudget(200000);
+
+  // ═══════════════════════════════════════════════════════
+  // ANÁLISIS DE MERCADO: qué puede comprar y qué sacrifica
+  // ═══════════════════════════════════════════════════════
+  function analizarMercado(P, pnbVega, pnbCosta, bloqueadaJavea, bloqueadaDenia) {
+    const resultado = {};
+
+    // ── LA VEGA
+    if (pnbVega <= 0) {
+      resultado.vega = { viable: false, motivo: 'Presupuesto insuficiente incluso para apartamento básico tras descontar gastos y colchón de confort térmico.' };
+    } else if (pnbVega < MERCADO.vega.umbralApartamento) {
+      resultado.vega = { viable: false, motivo: 'El PNB de ' + formatEuro(pnbVega) + ' no alcanza el umbral mínimo de apartamento eficiente (' + formatEuro(MERCADO.vega.umbralApartamento) + '). Solo hay casas de pueblo a reformar íntegramente.' };
+    } else if (pnbVega < MERCADO.vega.umbralUnifamiliar) {
+      resultado.vega = {
+        viable: true, tipologia: 'Apartamento 2-3 habitaciones (post-2007)',
+        metros: '60-85 m²',
+        producto: 'Apartamento en bloque eficiente, con garaje y trastero. Puede incluir terraza o balcón con vistas a la sierra.',
+        sacrifica: 'Renuncia al unifamiliar/adosado. Sin jardín propio ni entrada independiente. Dependencia de comunidad de propietarios.',
+        disfruta: MERCADO.vega.actividades.slice(0, 5).join(' · ')
+      };
+    } else {
+      resultado.vega = {
+        viable: true, tipologia: 'Adosado o unifamiliar',
+        metros: '90-140 m²',
+        producto: 'Adosado o unifamiliar con jardín privado, garaje, chimenea y posibilidad de terraza. El producto que permite la experiencia completa de montaña.',
+        sacrifica: 'Escasez de oferta: el stock de calidad se vende en días por mercado oculto. Requiere trabajo de captación previo con agente local.',
+        disfruta: MERCADO.vega.actividades.join(' · ')
+      };
+    }
+
+    // ── COSTA
+    if (bloqueadaDenia && bloqueadaJavea) {
+      resultado.costa = { viable: false, motivo: 'Presupuesto insuficiente para cualquier producto habitable en Dénia o Jávea.' };
+    } else if (bloqueadaJavea && pnbCosta < MERCADO.costa.umbralDenia) {
+      resultado.costa = { viable: false, motivo: 'Jávea bloqueada (mínimo ' + formatEuro(MERCADO.costa.umbralJavea) + '). Dénia también supera su PNB actual de ' + formatEuro(pnbCosta) + '.' };
+    } else if (bloqueadaJavea) {
+      resultado.costa = {
+        viable: true, tipologia: 'Apartamento en Dénia (Jávea fuera de rango)',
+        metros: '55-80 m²',
+        producto: 'Apartamento en Dénia: zona Las Marinas, zona norte o pueblo. Acceso a playa, servicios y ambiente mediterráneo real. Jávea queda descartada por precio.',
+        sacrifica: 'Jávea es inasequible con este presupuesto. En Dénia, el producto asequible es de los años 80-90 con posibles cargas de reforma. Coste comunitario elevado si tiene piscina.',
+        disfruta: MERCADO.costa.actividades.slice(0, 5).join(' · ')
+      };
+    } else {
+      resultado.costa = {
+        viable: true, tipologia: 'Apartamento en Dénia o Jávea pueblo/puerto',
+        metros: '60-100 m²',
+        producto: 'Acceso a Jávea con producto en zona pueblo o puerto. Activo premium con alta demanda de alquiler turístico. Base náutica de primer nivel.',
+        sacrifica: 'Escasez extrema de producto de calidad. Alta competencia de compradores internacionales. Precio por metro cuadrado entre los más altos de la Comunitat.',
+        disfruta: MERCADO.costa.actividades.join(' · ')
+      };
+    }
+
+    // ── VALENCIA
+    const pnbVal = Math.round(P * 0.88) - 6000;
+    if (pnbVal < MERCADO.valencia.umbralMin) {
+      resultado.valencia = { viable: false, motivo: 'Presupuesto muy ajustado incluso para periferia metropolitana.' };
+    } else if (pnbVal < 150000) {
+      resultado.valencia = {
+        viable: true, tipologia: 'Piso en municipio del área metropolitana',
+        metros: '65-90 m²',
+        producto: 'Piso en municipio satélite de Valencia (Torrent, Paterna, Mislata, Xirivella). Alta conectividad, servicios completos y a 20-30 min de la playa en coche.',
+        sacrifica: 'Sin glamour vacacional. Es una decisión logística, no romántica. El entorno no invita a "las vacaciones soñadas".',
+        disfruta: MERCADO.valencia.actividades.join(' · ')
+      };
+    } else {
+      resultado.valencia = {
+        viable: true, tipologia: 'Piso o dúplex en zona urbana consolidada o periferia premium',
+        metros: '80-130 m²',
+        producto: 'Piso en barrios en revalorización de Valencia ciudad o chalet adosado en urbanización metropolitana. Alta liquidez y máxima seguridad patrimonial.',
+        sacrifica: 'Sin exclusividad de destino. Las playas de Valencia son largas y públicas, no calas exclusivas. Uso vacacional más genérico.',
+        disfruta: MERCADO.valencia.actividades.join(' · ')
+      };
+    }
+
+    return resultado;
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // ALGORITMO PRINCIPAL DE PUNTUACIÓN
+  // ═══════════════════════════════════════════════════════
+  function calcular() {
+    const P = parseInt(document.getElementById('budgetSlider').value);
+    const pnbVega  = Math.round(P * 0.88) - 18000;
+    const pnbCosta = Math.round(P * 0.88) - 6000;
+
+    let scoreVega     = 50;
+    let scoreCosta    = 50;
+    let scoreValencia = 50;
+
+    let bloqueadaJavea = false;
+    let bloqueadaDenia = false;
+    let alertaMensaje  = '';
+    let avisoLogistica = false;
+
+    // ── FILTROS DE EXCLUSIÓN
+    if (P < 120000) {
+      bloqueadaJavea = true; bloqueadaDenia = true; scoreCosta = 0;
+      alertaMensaje = 'Presupuesto insuficiente para costa habitable. Jávea y Dénia quedan descartadas. El análisis se centra en La Virgen de la Vega y Valencia.';
+    }
+    if (P < 250000) {
+      bloqueadaJavea = true;
+      if (P >= 120000 && P < 190000) scoreCosta -= 18;
+    }
+
+    // ── Q2: Preferencia climática (CORREGIDA: frío seco vs templado húmedo)
+    const q2 = selecciones['q2'];
+    if (q2 === 'q2a') {
+      // Prefiere frío seco/montaña → fuerte señal hacia Vega
+      scoreVega += 30; scoreCosta -= 30; scoreValencia -= 15;
+    } else if (q2 === 'q2b') {
+      // Tolera o prefiere templado húmedo → señal hacia costa
+      scoreCosta += 20; scoreValencia += 8; scoreVega -= 15;
+    }
+
+    // ── Q3: Intensidad de uso anual (CORREGIDA: incluye todo el año)
+    const q3 = selecciones['q3'];
+    if (q3 === 'q3a') {
+      // Todo el año: La Vega bien acondicionada gana por goleada
+      scoreVega += 25; scoreCosta += 10; scoreValencia += 15;
+    } else if (q3 === 'q3b') {
+      // Temporada ampliada: todas compiten
+      scoreVega += 12; scoreCosta += 12; scoreValencia += 8;
+    } else if (q3 === 'q3c') {
+      // Solo verano: montaña infrautilizada, costa y Valencia más competitivas
+      scoreVega -= 15; scoreCosta += 8; scoreValencia += 5;
+    }
+
+    // ── Q4: Actividad invernal
+    const q4 = selecciones['q4'];
+    if (q4 === 'q4a') {
+      scoreVega += 22; scoreCosta -= 12; scoreValencia -= 8;
+      if (selecciones['q7'] === 'q7b') avisoLogistica = true;
+    } else if (q4 === 'q4b') {
+      scoreCosta += 25; scoreVega -= 18; scoreValencia -= 5;
+    } else if (q4 === 'q4c') {
+      scoreVega -= 10; scoreCosta += 5;
+    }
+
+    // ── Q5: Efecto Asturias
+    const q5 = selecciones['q5'];
+    if (q5 === 'q5b') {
+      scoreCosta += 30;
+    } else if (q5 === 'q5a') {
+      if (P < 350000) scoreCosta -= 15;
+      scoreVega += 8;
+    }
+
+    // ── Q6: Estilo de vida
+    const q6 = selecciones['q6'];
+    if (q6 === 'q6a') { scoreVega += 22; scoreCosta -= 10; scoreValencia -= 8; }
+    else if (q6 === 'q6b') { scoreCosta += 22; scoreVega -= 15; scoreValencia -= 5; }
+    else if (q6 === 'q6c') { scoreValencia += 28; scoreVega -= 12; scoreCosta -= 8; }
+
+    // ── Q7: Movilidad
+    const q7 = selecciones['q7'];
+    if (q7 === 'q7a') { scoreVega += 8; }
+    else if (q7 === 'q7b') { scoreVega -= 12; scoreCosta += 6; }
+
+    // ── Q8: Disposición a pagar calefacción (REFORMULADA)
+    const q8 = selecciones['q8'];
+    if (q8 === 'q8a') {
+      // Sí, dispuesto a pagar calefacción → quita el freno a la montaña en invierno
+      scoreVega += 15;
+    } else if (q8 === 'q8b') {
+      // No quiere gasto en calefacción → penaliza a Vega si tiene uso invernal
+      if (selecciones['q3'] !== 'q3c' || selecciones['q4'] !== 'q4c') {
+        scoreVega -= 18;
+        scoreCosta -= 10; // la costa húmeda en invierno también cuesta
+      }
+      scoreValencia += 8; // Valencia: inviernos suaves, poco gasto
+    }
+
+    // ── Q9: Estaciones de oro
+    const q9 = selecciones['q9'];
+    if (q9 === 'q9a') { scoreVega += 15; scoreCosta += 15; scoreValencia += 10; }
+    else if (q9 === 'q9b') { scoreVega -= 10; }
+
+    // Bloqueos finales
+    if (bloqueadaJavea && bloqueadaDenia) scoreCosta = 0;
+    scoreVega     = Math.max(scoreVega, 0);
+    scoreCosta    = Math.max(scoreCosta, 0);
+    scoreValencia = Math.max(scoreValencia, 0);
+
+    // Normalizar
+    const total = scoreVega + scoreCosta + scoreValencia;
+    let pV = total > 0 ? Math.round((scoreVega     / total) * 100) : 0;
+    let pC = total > 0 ? Math.round((scoreCosta    / total) * 100) : 0;
+    let pVa= total > 0 ? Math.round((scoreValencia / total) * 100) : 0;
+    const diff = 100 - (pV + pC + pVa);
+    const topId = pV >= pC && pV >= pVa ? 'vega' : pC >= pVa ? 'costa' : 'valencia';
+    if (topId === 'vega') pV += diff;
+    else if (topId === 'costa') pC += diff;
+    else pVa += diff;
+
+    // Análisis de mercado
+    const mercadoInfo = analizarMercado(P, pnbVega, pnbCosta, bloqueadaJavea, bloqueadaDenia);
+
+    renderResultados({ P, pnbVega, pnbCosta, pVega: pV, pCosta: pC, pValencia: pVa,
+      bloqueadaJavea, bloqueadaDenia, alertaMensaje, avisoLogistica, mercadoInfo });
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // RENDER RESULTADOS (con análisis de mercado enriquecido)
+  // ═══════════════════════════════════════════════════════
+  function renderResultados(d) {
+    const { P, pnbVega, pnbCosta, pVega, pCosta, pValencia,
+            bloqueadaJavea, bloqueadaDenia, alertaMensaje, avisoLogistica, mercadoInfo } = d;
+
+    document.getElementById('placeholder').style.display = 'none';
+
+    const ab = document.getElementById('alertBar');
+    if (alertaMensaje) { ab.classList.add('show'); document.getElementById('alertText').textContent = alertaMensaje; }
+    else ab.classList.remove('show');
+
+    const zonas = [
+      { id: 'vega',     nombre: 'La Virgen de la Vega',  pct: pVega    },
+      { id: 'costa',    nombre: 'Dénia / Jávea',          pct: pCosta   },
+      { id: 'valencia', nombre: 'Valencia / Periferia',   pct: pValencia},
+    ].sort((a,b) => b.pct - a.pct);
+    const ganadora = zonas[0];
+
+    const wb = document.getElementById('winnerBanner');
+    wb.classList.add('show');
+    document.getElementById('winnerName').textContent = ganadora.nombre;
+    document.getElementById('winnerPct').textContent  = ganadora.pct + '% de idoneidad · Primer destino recomendado';
+    wb.classList.add('pulse');
+    setTimeout(() => wb.classList.remove('pulse'), 600);
+
+    document.getElementById('sep1').style.display = 'block';
+
+    // Barras
+    document.getElementById('barsSection').classList.add('show');
+    const pcts   = { vega: pVega, costa: pCosta, valencia: pValencia };
+    const fills  = { vega: 'fillVega', costa: 'fillCosta', valencia: 'fillValencia' };
+    const badges = { vega: 'badgeVega', costa: 'badgeCosta', valencia: 'badgeValencia' };
+    const pctIds = { vega: 'pctVega', costa: 'pctCosta', valencia: 'pctValencia' };
+
+    ['vega','costa','valencia'].forEach(z => {
+      const isWin     = zonas[0].id === z;
+      const isSec     = zonas[1].id === z;
+      const isBlocked = (bloqueadaDenia && bloqueadaJavea && z === 'costa') || (z === 'vega' && pnbVega < 0);
+      const fillEl    = document.getElementById(fills[z]);
+      fillEl.className = 'bar-fill' + (isBlocked ? ' blocked' : isWin ? ' winner' : isSec ? ' second' : ' third');
+      setTimeout(() => { fillEl.style.width = pcts[z] + '%'; }, 50);
+      const pctEl = document.getElementById(pctIds[z]);
+      pctEl.textContent = pcts[z] + '%';
+      pctEl.className   = 'bar-zone-pct' + (isWin ? ' top' : '');
+      const badgeEl = document.getElementById(badges[z]);
+      badgeEl.className = 'bar-badge';
+      if (isBlocked) { badgeEl.classList.add('block'); badgeEl.textContent = 'Bloqueada'; }
+      else if (isWin) { badgeEl.classList.add('ok');   badgeEl.textContent = 'Recomendada'; }
+      else if (isSec) { badgeEl.classList.add('warn'); badgeEl.textContent = 'Alternativa'; }
+      else            { badgeEl.classList.add('warn'); badgeEl.textContent = 'Tercera opción'; }
+    });
+
+    document.getElementById('sep2').style.display = 'block';
+
+    // PNB grid
+    document.getElementById('pnbLabel').classList.add('show');
+    document.getElementById('pnbGrid').classList.add('show');
+    const pnbVegaBox = document.getElementById('pnbVegaBox');
+    const pnbVegaVal = document.getElementById('pnbVegaVal');
+    if (pnbVega > 0) { pnbVegaVal.className = 'pnb-val'; pnbVegaVal.textContent = formatEuro(pnbVega); pnbVegaBox.classList.remove('blocked'); }
+    else             { pnbVegaVal.className = 'pnb-val blocked-val'; pnbVegaVal.textContent = 'Insuficiente'; pnbVegaBox.classList.add('blocked'); }
+    const pnbCostaBox = document.getElementById('pnbCostaBox');
+    const pnbCostaVal = document.getElementById('pnbCostaVal');
+    if (pnbCosta > 0 && !(bloqueadaDenia && bloqueadaJavea)) {
+      pnbCostaVal.className = 'pnb-val'; pnbCostaVal.textContent = formatEuro(pnbCosta); pnbCostaBox.classList.remove('blocked');
+    } else {
+      pnbCostaVal.className = 'pnb-val blocked-val'; pnbCostaVal.textContent = 'Bloqueada'; pnbCostaBox.classList.add('blocked');
+    }
+    document.getElementById('pnbValenciaVal').className = 'pnb-val';
+    document.getElementById('pnbValenciaVal').textContent = formatEuro(Math.max(0, Math.round(P * 0.88) - 6000));
+
+    document.getElementById('sep3').style.display = 'block';
+
+    // ── DIAGNÓSTICOS
+    const diagSection = document.getElementById('diagnosticsSection');
+    diagSection.classList.add('show');
+    diagSection.innerHTML = '';
+
+    function addDiag(tipo, titulo, texto) {
+      const div = document.createElement('div');
+      div.className = `diag-block ${tipo} animate-in`;
+      div.innerHTML = `<div class="diag-block-title">${titulo}</div><div class="diag-block-text">${texto}</div>`;
+      diagSection.appendChild(div);
+    }
+
+    // ── DIAGNÓSTICO POR ZONA GANADORA
+    if (ganadora.id === 'vega') {
+      const info = mercadoInfo.vega;
+      if (info.viable) {
+        addDiag('gold', '★ Veredicto: La Virgen de la Vega',
+          `Su perfil encaja con lo que La Vega ofrece mejor que ninguna otra zona: <strong>${MERCADO.vega.ventajaClave}</strong>`);
+        addDiag('green', '✓ Lo que puede comprar con ' + formatEuro(P),
+          `<strong>Tipología:</strong> ${info.tipologia} · <strong>Superficie estimada:</strong> ${info.metros}<br/><br/><strong>Producto real:</strong> ${info.producto}`);
+        addDiag('amber', '⚠ Aviso Crítico de Mercado',
+          MERCADO.vega.riesgoStock + ' <strong>Este algoritmo ha aislado ' + formatEuro(18000) + ' de su presupuesto como colchón de confort térmico obligatorio.</strong> No compre sin auditar el aislamiento.');
+        addDiag('green', '✓ Actividades que disfrutará',
+          info.disfruta);
+        addDiag('red', '✗ Lo que sacrifica en esta elección',
+          info.sacrifica);
+      } else {
+        addDiag('red', '✗ La Virgen de la Vega: Inviable con este presupuesto', info.motivo);
+      }
+    }
+
+    else if (ganadora.id === 'costa') {
+      const info = mercadoInfo.costa;
+      if (info.viable) {
+        addDiag('gold', '★ Veredicto: ' + (bloqueadaJavea ? 'Dénia' : 'Dénia / Jávea'),
+          `Su perfil se alinea con la costa premium. ${selecciones['q5'] === 'q5b' ? '<strong>' + MERCADO.costa.ventajaClave + '</strong>' : 'Asegúrese de buscar producto en zona pueblo o puerto, nunca en urbanizaciones de primera línea periféricas.'}`);
+        addDiag('green', '✓ Lo que puede comprar con ' + formatEuro(P),
+          `<strong>Tipología:</strong> ${info.tipologia} · <strong>Superficie estimada:</strong> ${info.metros}<br/><br/><strong>Producto real:</strong> ${info.producto}`);
+        addDiag('amber', '⚠ Riesgo de Stock',
+          MERCADO.costa.riesgoStock);
+        addDiag('green', '✓ Actividades que disfrutará',
+          info.disfruta);
+        addDiag('red', '✗ Lo que sacrifica en esta elección',
+          info.sacrifica);
+        if (selecciones['q2'] === 'q2a') {
+          addDiag('amber', '⚠ Incompatibilidad Bioclimática Detectada',
+            'Ha declarado preferencia por el frío seco y el frescor natural nocturno. En la costa el viento cesa después de las 22h en julio y agosto. Dormirá con A/A o con calor húmedo. <strong>Esta contradicción no se resuelve con presupuesto: es el clima del lugar.</strong>');
+        }
+      } else {
+        addDiag('red', '✗ Costa: Inviable con este presupuesto', info.motivo);
+      }
+    }
+
+    else if (ganadora.id === 'valencia') {
+      const info = mercadoInfo.valencia;
+      if (info.viable) {
+        addDiag('gold', '★ Veredicto: Valencia / Área Metropolitana',
+          MERCADO.valencia.ventajaClave);
+        addDiag('green', '✓ Lo que puede comprar con ' + formatEuro(P),
+          `<strong>Tipología:</strong> ${info.tipologia} · <strong>Superficie estimada:</strong> ${info.metros}<br/><br/><strong>Producto real:</strong> ${info.producto}`);
+        addDiag('amber', '⚠ Riesgo de Stock',
+          MERCADO.valencia.riesgoStock);
+        addDiag('green', '✓ Actividades que disfrutará',
+          info.disfruta);
+        addDiag('red', '✗ Lo que sacrifica en esta elección',
+          info.sacrifica);
+      }
+    }
+
+    // ── BLOQUES ADICIONALES CONDICIONALES
+
+    // Incompatibilidad presupuesto-costa
+    if ((bloqueadaDenia && bloqueadaJavea) && selecciones['q6'] === 'q6b') {
+      addDiag('red', '✗ Incompatibilidad Capital / Aspiración Náutica',
+        'Su presupuesto de ' + formatEuro(P) + ' y su vocación náutica son incompatibles matemáticamente. Comprar en costa con este capital implica adquirir producto obsoleto, en zona periférica o con cargas estructurales graves. <strong>El algoritmo ha protegido su capital redirigiendo la recomendación.</strong>');
+    }
+
+    // Aviso logístico montaña
+    if (avisoLogistica) {
+      addDiag('amber', '⚡ Aviso Logístico: Movilidad en Montaña',
+        'Ha elegido uso invernal en La Vega pero no dispone de vehículo adecuado. Subir a 1.200m en enero sin neumáticos de invierno es como ir con zapatillas deportivas a esquiar. No bloquea la recomendación, pero debe adaptarse antes del primer invierno.');
+    }
+
+    // Q8: No quiere gastar en calefacción + uso invernal
+    if (selecciones['q8'] === 'q8b' && selecciones['q3'] !== 'q3c' && ganadora.id === 'vega') {
+      addDiag('amber', '⚡ Contradicción Detectada: Uso Invernal sin Inversión en Confort',
+        'Ha indicado que quiere usar la casa en invierno pero prefiere evitar el gasto en calefacción. Esto es incompatible en La Vega: a 1.200m de altitud, una casa bien acondicionada exige inversión en climatización invernal. Sin ese gasto, la experiencia será la del inmueble frío al que nadie quiere subir. <strong>Reconsidere o ajuste su presupuesto de OPEX.</strong>');
+    }
+
+    // Efecto Asturias activado
+    if (selecciones['q5'] === 'q5b' && ganadora.id === 'costa') {
+      addDiag('green', '✓ Estrategia Efecto Asturias Activada',
+        'Alquilando la propiedad en agosto a precio turístico premium y utilizándola el resto del año (especialmente primavera y otoño), el activo se autofinancia. Los propietarios más inteligentes de Jávea no viven el agosto en su casa: <strong>lo cobran y se van al fresco.</strong>');
+    }
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // INIT
+  // ═══════════════════════════════════════════════════════
+  renderPreguntas();
+  updateBudgetSummary(200000);
+  </script>
+
+</body>
+</html>

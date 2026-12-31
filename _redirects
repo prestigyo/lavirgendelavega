@@ -5,7 +5,7 @@
 /inicio                                              /                                       301
 
 # Tiempo y webcams
-/Estacion-meteorologica                              /el-tiempo/                             301
+/Estacion-meteorologica                              /el-tiempo/comparador/                             301
 /Meteo                                               /webcam/                                301
 
 # Pueblo
@@ -14,21 +14,23 @@
 
 # Golf
 /el-castillejo-golf                                  /golf/                                   301
-/el-castillejo-golf/torneo-de-golf-pilusion          /golf/torneo-pilusion/                  301
-/el-castillejo-golf/ll-torneo-de-golf-pilusion       /golf/torneo-pilusion/                  301
-/el-castillejo-golf/lli-torneo-de-golf-pilusi%C3%B3n /golf/torneo-pilusion/                  301
-/el-castillejo-golf/lli-torneo-de-golf-pilusión      /golf/torneo-pilusion/                  301
+/el-castillejo-golf/torneo-de-golf-pilusion          /golf/torneo-pilusion/i-torneo-2023/                  301
+/el-castillejo-golf/ll-torneo-de-golf-pilusion       /golf/torneo-pilusion/ii-torneo-2024/                  301
+/el-castillejo-golf/lli-torneo-de-golf-pilusi%C3%B3n /golf/torneo-pilusion/iii-torneo-2025/                  301
+/el-castillejo-golf/lli-torneo-de-golf-pilusión      /golf/torneo-pilusion/iii-torneo-2025/                  301
+/el-castillejo-golf/iv-torneo-de-golf-pilusi%C3%B3n  /golf/torneo-pilusion/iv-torneo-2026/   301
+/el-castillejo-golf/iv-torneo-de-golf-pilusión       /golf/torneo-pilusion/iv-torneo-2026/   301
 
-# Inmobiliaria (conserva ruta) + antiguas fichas y consejos → inmobiliaria
+# Inmobiliaria (conserva ruta) + fichas, calculadora y consejos
 /inmobiliaria                                        /inmobiliaria/                          301
-/inmobiliaria/casa-en-la-vega                        /inmobiliaria/                          301
-/inmobiliaria/casa-en-la-vega-en                     /inmobiliaria/                          301
-/inmobiliaria/casa-en-la-vega-2                      /inmobiliaria/                          301
-/inmobiliaria/si-es-de-playa-no-se-venga-a-la-monta%C3%B1a  /diario/                         301
-/inmobiliaria/si-es-de-playa-no-se-venga-a-la-montaña       /diario/                         301
-/consejos-para-comprar-casa-en-la-virgen-de-la-vega/Comprar-casa-en-la-virgen-de-la-vega  /inmobiliaria/  301
-/consejos-para-comprar-casa-en-la-virgen-de-la-vega/ahorro-de-energia                    /inmobiliaria/  301
-/consejos-para-comprar-casa-en-la-virgen-de-la-vega                                      /inmobiliaria/  301
+/inmobiliaria/casa-en-la-vega                        /inmobiliaria/casa-en-la-vega/                          301
+/inmobiliaria/casa-en-la-vega-en                     /inmobiliaria/casa-en-la-vega-en/                          301
+/inmobiliaria/casa-en-la-vega-2                      /inmobiliaria/casa-en-la-vega/                          301
+/inmobiliaria/si-es-de-playa-no-se-venga-a-la-monta%C3%B1a  /inmobiliaria/si-es-de-playa/                         301
+/inmobiliaria/si-es-de-playa-no-se-venga-a-la-montaña       /inmobiliaria/si-es-de-playa/                         301
+/consejos-para-comprar-casa-en-la-virgen-de-la-vega/Comprar-casa-en-la-virgen-de-la-vega  /diario/consejos-para-comprar-casa/  301
+/consejos-para-comprar-casa-en-la-virgen-de-la-vega/ahorro-de-energia                    /diario/ahorro-de-energia/  301
+/consejos-para-comprar-casa-en-la-virgen-de-la-vega                                      /diario/consejos-para-comprar-casa/  301
 
 # Servicios, blog, contacto
 /servicios-de-la-virgen-de-la-vega                   /guia-practica/servicios/                301
